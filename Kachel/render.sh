@@ -12,7 +12,7 @@ xcrun simctl install $D build/Build/Products/Debug-iphonesimulator/Kachel.app
 C=$(xcrun simctl get_app_container $D dev.sandbox-studios.kachel data)
 rm -f "$C"/Documents/sheet*(N)
 xcrun simctl terminate $D dev.sandbox-studios.kachel 2>/dev/null || true
-xcrun simctl launch $D dev.sandbox-studios.kachel -renderSnapshots ${=LANG_ARGS} >/dev/null
+xcrun simctl launch $D dev.sandbox-studios.kachel -renderSnapshots ${=LANG_ARGS} ${STORE:+-renderStore} >/dev/null
 for i in {1..30}; do [[ -f "$C/Documents/sheets-done.txt" ]] && break; sleep 1; done
-mkdir -p "$OUT"; cp "$C"/Documents/sheet-*.png "$OUT"/
+mkdir -p "$OUT"; cp "$C"/Documents/sheet-*.png "$OUT"/; [[ -d "$C/Documents/store" ]] && rm -rf "$OUT/store" && cp -R "$C/Documents/store" "$OUT/store"
 ls "$OUT"

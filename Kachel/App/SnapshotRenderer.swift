@@ -84,6 +84,78 @@ enum SnapshotRenderer {
             if let out = r.uiImage?.pngData() { try? out.write(to: docs.appendingPathComponent("sheet-\(name).png")) }
         }
 
+        // Einzelbilder für App-Store-Screenshots (transparenter Hintergrund wo „Transparent“)
+        if ProcessInfo.processInfo.arguments.contains("-renderStore") {
+            let dir = docs.appendingPathComponent("store", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            let now = Date()
+            func classic(_ id: String, _ style: KachelStyle, _ fam: WidgetFamily) -> AnyView {
+                AnyView(WidgetPreview(item: Catalog.items.first { $0.id == id }!, family: fam, theme: style.theme, date: now).shadow(radius: 0))
+            }
+            func variant(_ k: VariantKind, _ fam: WidgetFamily, wallpaper: WallpaperChoice = .aurora) -> AnyView {
+                var c = VariantContext.sample; c.wallpaper = wallpaper
+                return AnyView(VariantPreview(kind: k, family: fam, date: now, ctx: c))
+            }
+            func floating(_ k: VariantKind, _ fam: WidgetFamily) -> AnyView {
+                let size = WidgetSize.of(fam)
+                return AnyView(VariantView(kind: k, date: now, family: fam, ctx: .sample).frame(width: size.width, height: size.height))
+            }
+            func frosted(_ id: String, _ fam: WidgetFamily) -> AnyView {
+                let size = WidgetSize.of(fam)
+                return AnyView(Catalog.items.first { $0.id == id }!.view(now, KachelStyle.aurora.theme, fam)
+                    .frame(width: size.width, height: size.height)
+                    .background(Color.white.opacity(0.16))
+                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(0.35), lineWidth: 1)))
+            }
+            func lock(_ k: LockKind, _ fam: WidgetFamily) -> AnyView {
+                let size = WidgetSize.of(fam)
+                return AnyView(LockView(kind: k, date: now, family: fam, data: .sample).frame(width: size.width, height: size.height)
+                    .foregroundStyle(.white).environment(\.colorScheme, .dark))
+            }
+            var items: [(String, AnyView)] = [
+                ("tall-m-dusk", classic("tall", .dusk, .systemMedium)),
+                ("flip-s-dusk", classic("flip", .dusk, .systemSmall)),
+                ("weather-s-dusk", classic("weather", .dusk, .systemSmall)),
+                ("calendar-m-dusk", classic("calendar", .dusk, .systemMedium)),
+                ("word-l-paper", classic("word", .paper, .systemLarge)),
+                ("reminders-s-paper", classic("reminders", .paper, .systemSmall)),
+                ("progress-s-paper", classic("progress", .paper, .systemSmall)),
+                ("matrix-s-phosphor", classic("matrix", .phosphor, .systemSmall)),
+                ("nixie-m", variant(.nixie, .systemMedium)),
+                ("lcd-s", variant(.lcd, .systemSmall)),
+                ("orbit-s", variant(.orbit, .systemSmall)),
+                ("poster-l", variant(.poster, .systemLarge)),
+                ("moon-m", variant(.moon, .systemMedium)),
+                ("sun-m", variant(.sun, .systemMedium)),
+                ("departures-m", variant(.departures, .systemMedium)),
+                ("counter-m", variant(.counter, .systemMedium)),
+                ("float-l", floating(.float, .systemLarge)),
+                ("float-m", floating(.float, .systemMedium)),
+                ("outline-s", floating(.outline, .systemSmall)),
+                ("band-m", floating(.band, .systemMedium)),
+                ("frost-tall-m", frosted("tall", .systemMedium)),
+                ("frost-calendar-s", frosted("calendar", .systemSmall)),
+                ("frost-weather-s", frosted("weather", .systemSmall)),
+                ("lock-word-r", lock(.word, .accessoryRectangular)),
+                ("lock-weather-c", lock(.weather, .accessoryCircular)),
+                ("lock-moon-c", lock(.moon, .accessoryCircular)),
+                ("lock-next-r", lock(.next, .accessoryRectangular)),
+                ("lock-sun-c", lock(.sun, .accessoryCircular)),
+                ("lock-countdown-i", lock(.countdown, .accessoryInline)),
+            ]
+            if #available(iOS 27.0, *) {
+                items += [("nixie-xlp", variant(.nixie, .systemExtraLargePortrait)),
+                          ("orbit-xlp", variant(.orbit, .systemExtraLargePortrait)),
+                          ("float-xlp", floating(.float, .systemExtraLargePortrait))]
+            }
+            for (name, view) in items {
+                let r = ImageRenderer(content: view)
+                r.scale = 3
+                r.isOpaque = false
+                if let data = r.uiImage?.pngData() { try? data.write(to: dir.appendingPathComponent("\(name).png")) }
+            }
+        }
         try? "ok".write(to: docs.appendingPathComponent("sheets-done.txt"), atomically: true, encoding: .utf8)
     }
 }
