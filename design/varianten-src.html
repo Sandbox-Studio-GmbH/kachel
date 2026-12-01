@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kachel – Neue Varianten</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@200;300;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0b0b0e;--panel:#131318;--line:#25252d;--tx:#ecebe6;--mut:#8e8d97;--hi:#ff5a8a;
+  --disp:'Big Shoulders Display',sans-serif;--ui:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,14,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
+.logo{font:900 24px var(--disp);display:flex;align-items:center;gap:9px;letter-spacing:.02em}
+.logo i{width:18px;height:18px;border-radius:6px;background:conic-gradient(from 200deg,#ff5a8a,#8d8bff,#2ef2c3,#ffd23d,#ff5a8a)}
+.nav{margin-left:auto;display:flex;gap:16px;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.nav a{color:var(--mut);text-decoration:none}
+.lbl{font:600 11px var(--mono);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+section{padding:52px 0 8px}
+h1{font:900 clamp(42px,6.5vw,86px)/.9 var(--disp);text-transform:uppercase}
+h1 em{font:italic 400 1em var(--serif);text-transform:none;color:var(--hi)}
+h2{font:700 clamp(28px,3.6vw,42px)/1 var(--disp);text-transform:uppercase}
+.lead{color:var(--mut);max-width:720px;margin-top:14px;font-size:16px}
+.sec-head{margin-bottom:22px}
+.sec-head p{color:var(--mut);max-width:640px;margin-top:8px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px}
+.cmp{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:18px}
+.cmp h3{font-size:15px;margin-bottom:8px}
+.cmp ul{list-style:none;display:grid;gap:6px;color:var(--mut);font-size:14px}
+.cmp li::before{content:'– ';color:var(--hi)}
+.cmp.us{border-color:#3a2a33;background:linear-gradient(160deg,#1c1419,#131318)}
+
+/* Katalog */
+.cat{display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stage{--p:min(1px,calc((100vw - 80px)/338));display:flex;gap:20px;align-items:flex-start;padding:26px 22px;overflow-x:auto;background:radial-gradient(ellipse at 20% 0%,#24242d,#16161b 70%)}
+.stage>div{flex:none;display:flex;flex-direction:column;gap:8px}
+.stage .fl{font:600 10px var(--mono);color:var(--mut);letter-spacing:.08em}
+.meta{padding:14px 20px 16px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;border-top:1px solid var(--line);flex-wrap:wrap}
+.meta h3{font-size:17px;line-height:1.2}
+.meta p{color:var(--mut);font-size:13.5px;margin-top:3px;max-width:640px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:600 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tag.tduo{border-color:#4b3550;color:#ff9cc0}
+
+/* Duo-Szenen */
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;justify-items:center}
+.scene{width:100%;max-width:340px}
+.scene h3{font-size:16px;margin-top:14px}
+.scene p{color:var(--mut);font-size:13.5px}
+.duo{position:relative;width:100%;aspect-ratio:466/678;border-radius:9%/6.2%;background:linear-gradient(150deg,#3a3a42,#141417 40%,#222228);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.12)}
+.duo .screen{position:absolute;inset:9px;border-radius:7.6%/5.2%;overflow:hidden;background:#000 center/cover;container-type:inline-size}
+.duo-ui{--p:calc(100cqw/466);position:absolute;inset:0;padding:calc(58*var(--p)) 0 0 calc(30*var(--p));display:flex;flex-direction:column;gap:calc(18*var(--p))}
+.duo-ui .row{display:flex;gap:calc(18*var(--p))}
+.duo .cam{position:absolute;top:calc(14*var(--p));right:calc(20*var(--p));width:calc(24*var(--p));height:calc(24*var(--p));border-radius:50%;background:#000;box-shadow:0 0 0 calc(2*var(--p)) rgba(255,255,255,.06)}
+.duo .sb{position:absolute;top:calc(18*var(--p));left:calc(48*var(--p));font:600 calc(14*var(--p)) -apple-system,var(--ui);color:#fff}
+.duo .dock{position:absolute;right:calc(14*var(--p));top:50%;transform:translateY(-50%);width:calc(64*var(--p));padding:calc(8*var(--p));border-radius:calc(22*var(--p));background:rgba(255,255,255,.16);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:calc(10*var(--p))}
+.duo .dock i{aspect-ratio:1;border-radius:calc(13*var(--p));background:rgba(255,255,255,.25)}
+
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.idea{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:18px}
+.idea b{display:block;font-size:15px;margin-bottom:4px}
+.idea span{color:var(--mut);font-size:14px}
+footer{padding:60px 0;color:var(--mut);font-size:13px}
+
+/* ── Widget-Basis ── */
+.wd{position:relative;flex:none;border-radius:calc(23*var(--p));overflow:hidden;line-height:1.1;font-family:var(--ui);box-shadow:0 calc(10*var(--p)) calc(30*var(--p)) rgba(0,0,0,.35)}
+.S{width:calc(158*var(--p));height:calc(158*var(--p))}
+.M{width:calc(338*var(--p));height:calc(158*var(--p))}
+.L{width:calc(338*var(--p));height:calc(354*var(--p))}
+.X{width:calc(334*var(--p));height:calc(550*var(--p))}
+.duo-ui .M,.duo-ui .L{width:calc(334*var(--p))}
+.pad{position:absolute;inset:calc(15*var(--p))}
+.fill{position:absolute;inset:0}
+.cap{font:700 calc(10.5*var(--p))/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+
+/* 1 Nixie */
+.nx{background:radial-gradient(ellipse at 50% 120%,#3a1d08,#120b07 60%)}
+.nx .tubes{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-end}
+.tube{position:relative;border-radius:999px 999px calc(8*var(--p)) calc(8*var(--p));border:1px solid rgba(255,220,180,.14);background:radial-gradient(circle,rgba(255,230,200,.06) 0 calc(.8*var(--p)),transparent calc(1.2*var(--p))) 0 0/calc(4*var(--p)) calc(4*var(--p)),linear-gradient(90deg,rgba(255,255,255,.08),transparent 25%,transparent 70%,rgba(255,255,255,.1));display:grid;place-items:center;overflow:hidden}
+.tube::after{content:'';position:absolute;left:12%;top:8%;width:14%;height:60%;border-radius:99px;background:linear-gradient(rgba(255,255,255,.18),transparent)}
+.tube b,.tube i{grid-area:1/1;font-family:var(--disp);font-weight:200;line-height:1}
+.tube i{font-style:normal;color:#c99c72;opacity:.09}
+.tube b{color:#ffc58a;text-shadow:0 0 calc(2*var(--p)) #ff8a2a,0 0 calc(7*var(--p)) #ff6a00,0 0 calc(18*var(--p)) rgba(255,90,0,.7)}
+.nx .colon{display:flex;flex-direction:column;justify-content:center;gap:calc(14*var(--p));height:60%;align-self:center}
+.nx .colon u{display:block;width:calc(5*var(--p));height:calc(5*var(--p));border-radius:50%;background:#ff8a2a;box-shadow:0 0 calc(8*var(--p)) #ff6a00}
+.nx .plate{position:absolute;left:calc(15*var(--p));right:calc(15*var(--p));bottom:calc(12*var(--p));display:flex;justify-content:space-between;color:#a8836a}
+
+/* 2 LCD */
+.lcd{background:linear-gradient(160deg,#34363d,#1f2025)}
+.lcd .panel{position:absolute;inset:calc(12*var(--p));border-radius:calc(12*var(--p));background:linear-gradient(170deg,#c6cfb3,#a6b190);box-shadow:inset 0 calc(3*var(--p)) calc(8*var(--p)) rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.2);padding:calc(10*var(--p)) calc(12*var(--p));color:#1b2116;display:flex;flex-direction:column;justify-content:space-between}
+.lcd svg{display:block}
+.lcd .seg{fill:#1b2116}.lcd .off{fill:#1b2116;opacity:.07}
+.lcd .days{display:flex;justify-content:space-between;font:800 calc(8.5*var(--p))/1 var(--mono)}
+.lcd .days span{opacity:.18}.lcd .days span.on{opacity:1}
+.lcd .row2{display:flex;justify-content:space-between;align-items:flex-end;font:800 calc(9*var(--p))/1 var(--mono)}
+
+/* 3 Sonnenbogen */
+.sun{color:#fff}
+.sun .t{font:300 calc(42*var(--p))/1 var(--disp);letter-spacing:-.01em}
+.sun svg{position:absolute;left:0;right:0;bottom:0;width:100%}
+.sun .info{font:600 calc(11.5*var(--p))/1.3 var(--ui);opacity:.85}
+
+/* 4 Orbit */
+.orb{background:radial-gradient(circle at 50% 50%,#17204a,#070a1c 70%)}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+.orb .lab{position:absolute;left:0;right:0;bottom:calc(10*var(--p));text-align:center;color:#cfd6ff}
+
+/* 5 Poster */
+.pos{background:#f1ede4;color:#111}
+.pos .grid{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px) 0 0/calc(33.333% ) 100%,linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px) 0 0/100% 25%}
+.pos .n{font:900 calc(150*var(--p))/.78 var(--disp);letter-spacing:-.02em}
+.pos .o{color:transparent;-webkit-text-stroke:calc(2*var(--p)) #111}
+.pos .dot{position:absolute;border-radius:50%;background:#e63b2e}
+.pos .vert{position:absolute;writing-mode:vertical-rl;transform:rotate(180deg);font:800 calc(10*var(--p))/1 var(--mono);letter-spacing:.18em}
+
+/* 6 Abfahrt */
+.dep{background:#0c0e11;color:#ffd23d;font-family:var(--mono)}
+.dep .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,210,61,.25);padding-bottom:calc(7*var(--p));margin-bottom:calc(4*var(--p))}
+.dep .hd b{font:800 calc(13*var(--p))/1 var(--mono);letter-spacing:.14em}
+.dep .hd span{font:800 calc(18*var(--p))/1 var(--mono);color:#fff}
+.dep .r{display:grid;grid-template-columns:calc(44*var(--p)) 1fr auto;gap:calc(8*var(--p));align-items:center;padding:calc(5.5*var(--p)) 0;border-bottom:1px solid rgba(255,255,255,.06);font:600 calc(11.5*var(--p))/1.1 var(--mono)}
+.dep .r .d{color:#f4f1e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:repeating-linear-gradient(90deg,transparent 0 calc(7.2*var(--p)),rgba(255,255,255,.035) calc(7.2*var(--p)) calc(7.6*var(--p)))}
+.dep .r .s{font-size:calc(9.5*var(--p));color:#5be38a;white-space:nowrap}
+.dep .r .s.late{color:#ff7a5a}
+.dep .r .s.now{color:#0c0e11;background:#ffd23d;padding:calc(2*var(--p)) calc(4*var(--p));border-radius:calc(3*var(--p));animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+
+/* 7 Binär */
+.bin{background:#0e1218;color:#9fe7ff}
+.bin .cols{position:absolute;left:calc(34*var(--p));right:calc(14*var(--p));top:calc(16*var(--p));bottom:calc(34*var(--p));display:grid;grid-template-columns:repeat(4,1fr);gap:calc(6*var(--p))}
+.bin .col{display:flex;flex-direction:column-reverse;gap:calc(6*var(--p));align-items:center;justify-content:flex-start}
+.bin .col i{width:calc(17*var(--p));height:calc(17*var(--p));border-radius:calc(5*var(--p));background:rgba(159,231,255,.1)}
+.bin .col i.on{background:#5fd8ff;box-shadow:0 0 calc(10*var(--p)) rgba(95,216,255,.6)}
+.bin .bits{position:absolute;left:calc(14*var(--p));top:calc(16*var(--p));bottom:calc(34*var(--p));display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:calc(6*var(--p))}
+.bin .bits span{height:calc(17*var(--p));display:grid;place-items:center;font:700 calc(9*var(--p))/1 var(--mono);opacity:.4}
+.bin .lab{position:absolute;left:calc(34*var(--p));right:calc(14*var(--p));bottom:calc(12*var(--p));display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font:800 calc(13*var(--p))/1 var(--mono)}
+
+/* 8 Mond */
+.moon{background:radial-gradient(circle at 30% 20%,#1d2238,#07080f 70%);color:#e9e6dc}
+.moon svg.m{position:absolute}
+.moon .nm{font:italic 400 calc(20*var(--p))/1.05 var(--serif)}
+
+/* 9 Himmel */
+.sky{color:#fff}
+.sky .t{font:200 calc(64*var(--p))/1 var(--disp);letter-spacing:-.01em;text-shadow:0 calc(2*var(--p)) calc(20*var(--p)) rgba(0,0,0,.15)}
+.sky .disc{position:absolute;border-radius:50%}
+
+/* 10 Zählwerk */
+.ctr{background:linear-gradient(160deg,#3b3c42,#1b1c20)}
+.ctr .rolls{position:absolute;left:calc(16*var(--p));right:calc(16*var(--p));top:calc(30*var(--p));bottom:calc(30*var(--p));display:flex;gap:calc(6*var(--p));align-items:stretch}
+.roll{flex:1;position:relative;border-radius:calc(6*var(--p));background:#f2efe6;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.roll .strip{position:absolute;left:0;right:0;top:50%;display:flex;flex-direction:column;align-items:center;transform:translateY(-50%)}
+.roll .strip span{font:700 calc(64*var(--p))/1 var(--ui);color:#141414;height:calc(78*var(--p));display:grid;place-items:center}
+.roll::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 72%,rgba(0,0,0,.65))}
+.ctr .gap{width:calc(10*var(--p))}
+.ctr .lbls{position:absolute;left:calc(16*var(--p));right:calc(16*var(--p));bottom:calc(10*var(--p));display:flex;justify-content:space-between;color:#a9a9b0}
+.ctr .screws i{position:absolute;width:calc(7*var(--p));height:calc(7*var(--p));border-radius:50%;background:radial-gradient(circle at 35% 35%,#888,#333)}
+
+/* 11 Weltzeit */
+.wz{background:linear-gradient(160deg,#f4f1ea,#e7e1d4);color:#1a1814}
+.wz .row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:calc(6*var(--p)) 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.wz .row:last-child{border-bottom:0}
+.wz .c{font:700 calc(14*var(--p))/1.1 var(--ui)}
+.wz .c small{display:block;font:600 calc(9.5*var(--p))/1.3 var(--mono);color:rgba(0,0,0,.45);letter-spacing:.05em}
+.wz .tm{font:300 calc(30*var(--p))/1 var(--disp)}
+.wz .bar{grid-column:1/-1;height:calc(5*var(--p));border-radius:9px;margin-top:calc(5*var(--p));position:relative}
+.wz .bar i{position:absolute;top:calc(-3*var(--p));width:calc(2*var(--p));height:calc(11*var(--p));background:#e4572e;border-radius:2px}
+
+/* 12 Countdown */
+.cd{background:linear-gradient(160deg,#a3122a,#5b0716);color:#fff4e8}
+.cd .n{font:900 calc(84*var(--p))/.8 var(--disp)}
+.cd .dg{display:grid;grid-template-columns:repeat(8,1fr);gap:calc(5*var(--p))}
+.cd .dg i{aspect-ratio:1;border-radius:50%;background:rgba(255,244,232,.18)}
+.cd .dg i.p{background:#fff4e8}.cd .dg i.t{background:#ffd23d;box-shadow:0 0 calc(8*var(--p)) #ffd23d}
+
+/* 13 Lineal */
+.rul{background:#f6d23a;color:#141414}
+.rul .t{font:900 calc(44*var(--p))/1 var(--disp);letter-spacing:.01em}
+.rul .win{position:absolute;left:0;right:0;bottom:0;height:calc(70*var(--p));overflow:hidden;border-top:calc(2*var(--p)) solid #141414}
+.rul .tape{position:absolute;top:0;bottom:0;left:50%}
+.rul .tk{position:absolute;top:0;width:calc(1.5*var(--p));background:#141414}
+.rul .tl{position:absolute;top:calc(34*var(--p));font:800 calc(11*var(--p))/1 var(--mono);transform:translateX(-50%)}
+.rul .needle{position:absolute;left:50%;top:calc(-8*var(--p));bottom:0;width:calc(3*var(--p));margin-left:calc(-1.5*var(--p));background:#e4572e}
+.rul .needle::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);border:calc(7*var(--p)) solid transparent;border-top-color:#e4572e}
+
+/* ── Transparent ── */
+.stage.wall{background-size:cover;background-position:center}
+.clear{box-shadow:none;background:none;color:#fff}
+.fl-n{font:200 calc(150*var(--p))/.8 var(--disp);letter-spacing:-.01em;text-shadow:0 calc(2*var(--p)) calc(14*var(--p)) rgba(0,0,0,.35)}
+.fl-c{font:800 calc(11*var(--p))/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px calc(6*var(--p)) rgba(0,0,0,.5)}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 45%,rgba(255,255,255,.12));backdrop-filter:blur(calc(14*var(--p))) saturate(1.8);-webkit-backdrop-filter:blur(calc(14*var(--p))) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 calc(1.5*var(--p)) 0 rgba(255,255,255,.55),inset 0 calc(-12*var(--p)) calc(24*var(--p)) rgba(255,255,255,.08),0 calc(12*var(--p)) calc(30*var(--p)) rgba(0,0,0,.25);color:#fff}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 60% 40% at 20% 0%,rgba(255,255,255,.35),transparent 70%);pointer-events:none}
+.ko svg{position:absolute;inset:0;width:100%;height:100%}
+.band{position:absolute;left:0;right:0;backdrop-filter:blur(calc(18*var(--p))) saturate(1.6);-webkit-backdrop-filter:blur(calc(18*var(--p))) saturate(1.6);background:rgba(255,255,255,.14);border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.15)}
+.outline-n{font:900 calc(120*var(--p))/.8 var(--disp);color:transparent;-webkit-text-stroke:calc(1.6*var(--p)) rgba(255,255,255,.95);filter:drop-shadow(0 calc(2*var(--p)) calc(8*var(--p)) rgba(0,0,0,.35))}
+
+/* 14 Sanduhr */
+.hg{background:linear-gradient(160deg,#efe3cf,#d9c6a5);color:#3b2a17}
+.hg svg{position:absolute;left:calc(12*var(--p));top:calc(12*var(--p));height:calc(134*var(--p))}
+.hg .info{position:absolute;right:calc(14*var(--p));top:calc(14*var(--p));bottom:calc(14*var(--p));display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right}
+.hg .big{font:300 calc(46*var(--p))/.85 var(--disp)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="logo"><i></i>KACHEL</div>
+  <span class="lbl">Neue Varianten · Entwurf</span>
+  <nav class="nav"><a href="#varianten">Varianten</a><a href="#duo">Duo</a><a href="#ideen">Ideen</a></nav>
+</div></div>
+
+<div class="wrap">
+  <section>
+    <h1>19 neue Uhren.<br><em>Alle</em> gratis.</h1>
+    <p class="lead">Wie bei MD Clock lebt Kachel künftig von vielen eigenständigen Uhr-Charakteren statt von Farbvarianten. Jede Uhr hat ein eigenes Konzept, eine eigene Materialität und eine Idee, die man auf den ersten Blick versteht. Alle Ansichten laufen live.</p>
+    <div class="compare">
+      <div class="cmp"><h3>Was MD Clock macht</h3><ul><li>24 handgemachte Uhr-Designs, laufend neue</li><li>Saisonale Events (Schnee auf der Flip-Uhr)</li><li>StandBy, Liquid Glass, klarer/verschwommener Hintergrund</li><li>Eigene Uhren für den gefalteten Duo</li><li>Premium-Abo: 0,99 € bis 29,99 €</li></ul></div>
+      <div class="cmp us"><h3>Was Kachel daraus macht</h3><ul><li>28 Uhren und Widgets (9 bestehende + 19 neue), alle kostenlos</li><li>5 transparente Varianten für Klar-Modus und Ausschnitt-Trick</li><li>Jede Uhr in allen Größen, inklusive „Extragroß hoch“ für den Duo</li><li>Uhren mit Nutzwert: Termine als Abfahrtstafel, Tageslicht, Mond, Countdown</li><li>Kein Abo, keine Werbung, kein Tracking</li></ul></div>
+    </div>
+  </section>
+
+  <section id="varianten">
+    <div class="sec-head"><span class="lbl">01 · Varianten</span><h2>Der neue Katalog</h2><p>Größen in Punkten wie auf dem Gerät. Klein 158, Mittel 338×158, Groß 338×354, Extragroß hoch 334×550 (Duo).</p><p><b style="color:var(--tx)">Transparent:</b> iOS kennt keine echte Widget-Transparenz. Kachel nutzt zwei Wege: den Klar-Modus ab iOS 26, in dem das System das Widget als Glas rendert, und den Ausschnitt-Trick. Dabei speichert man einmal einen Screenshot des leeren Homescreens, und die App legt jedem Widget den passenden Ausschnitt als Hintergrund unter. Die transparenten Varianten stehen deshalb hier auf echten Wallpapers.</p></div>
+    <div class="cat" id="cat"></div>
+  </section>
+
+  <section id="duo">
+    <div class="sec-head"><span class="lbl">02 · iPhone Duo</span><h2>Szenen für den Widget-Screen</h2><p>Display 1 des Duo-Simulators (466×678 pt). Die Widget-Größen stammen aus dem System selbst. Drei Beispiel-Zusammenstellungen:</p></div>
+    <div class="scenes" id="scenes"></div>
+  </section>
+
+  <section id="ideen">
+    <div class="sec-head"><span class="lbl">03 · Über Widgets hinaus</span><h2>Ideen für die App</h2></div>
+    <div class="ideas">
+      <div class="idea"><b>Nachttisch-Modus</b><span>Wenn der Duo halb aufgeklappt steht, zeigt die App eine Vollbild-Uhr (Nixie, Himmel, Mond). Der Bildschirm ist dabei gedimmt und rot-gefiltert für die Nacht.</span></div>
+      <div class="idea"><b>Saisonale Themen, gratis</b><span>Advent: Countdown bis Heiligabend mit Schneeflocken. Silvester: Countdown bis Mitternacht. Sommer: Sonnenbogen mit Badetemperatur.</span></div>
+      <div class="idea"><b>Eigene Farben pro Uhr</b><span>Akzentfarbe und Hintergrund pro Widget wählbar. Dazu ein „Klar“-Modus für Liquid Glass ab iOS 26.</span></div>
+      <div class="idea"><b>Alternative App-Icons</b><span>Ein Icon pro Uhr-Charakter (Nixie-Röhre, LCD, Mond …), umschaltbar in der App.</span></div>
+      <div class="idea"><b>Favoriten &amp; Zuletzt</b><span>Uhren in der Galerie anpinnen, damit man sie beim Einrichten schnell wiederfindet.</span></div>
+      <div class="idea"><b>Shortcuts &amp; Siri</b><span>„Starte Countdown bis Freitag 17 Uhr“ legt einen Countdown an, den das Widget sofort zeigt.</span></div>
+    </div>
+  </section>
+  <footer>Kachel · Entwurf neuer Varianten · eigene Designs, keine Übernahmen fremder Uhren</footer>
+</div>
+
+<script>/*WALLPAPERS_JS*/</script>
+<script>
+const pad=n=>String(n).padStart(2,'0');
+const u=n=>`calc(${n}*var(--p))`;
+const DAY=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const DS=['SO','MO','DI','MI','DO','FR','SA'];
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const MS=['JAN','FEB','MÄR','APR','MAI','JUN','JUL','AUG','SEP','OKT','NOV','DEZ'];
+const kw=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const k=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-k);return Math.ceil(((t-new Date(Date.UTC(t.getUTCFullYear(),0,1)))/864e5+1)/7)};
+const mins=d=>d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+
+/* ── 1 Nixie ── */
+function nixie(d,f){
+  const digits=(pad(d.getHours())+pad(d.getMinutes())).split('');
+  const big=f!=='S', w=big?(f==='M'?58:62):30, h=big?(f==='M'?104:150):62, fs=big?(f==='M'?92:128):54;
+  const tube=c=>`<div class="tube" style="width:${u(w)};height:${u(h)}"><i style="font-size:${u(fs)}">8</i><i style="font-size:${u(fs)}">0</i><b style="font-size:${u(fs)}">${c}</b></div>`;
+  const colon=`<div class="colon"><u></u><u></u></div>`;
+  const tubes=f==='S'?digits.map(tube).join(''):tube(digits[0])+tube(digits[1])+colon+tube(digits[2])+tube(digits[3]);
+  const top=f==='S'?22:f==='M'?14:f==='L'?60:130;
+  const extra=f==='L'||f==='X'?`<div style="position:absolute;left:0;right:0;top:${u(f==='X'?330:240)};text-align:center;color:#ffb070;font:italic 400 ${u(f==='X'?30:24)}/1.1 var(--serif);text-shadow:0 0 ${u(10)} rgba(255,106,0,.6)">${DAY[d.getDay()]},<br>${d.getDate()}. ${MON[d.getMonth()]}</div>`:'';
+  return `<div class="wd ${f} nx"><div class="tubes" style="top:${u(top)};gap:${u(f==='S'?3:7)}">${tubes}</div>${extra}<div class="plate cap"><span>${DS[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.</span><span>KW ${kw(d)}</span></div></div>`;
+}
+
+/* ── 2 LCD ── */
+const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abfgcd'};
+function hs(y,x1,x2){return `${x1},${y} ${x1+3},${y-3} ${x2-3},${y-3} ${x2},${y} ${x2-3},${y+3} ${x1+3},${y+3}`}
+function vs(x,y1,y2){return `${x},${y1} ${x+3},${y1+3} ${x+3},${y2-3} ${x},${y2} ${x-3},${y2-3} ${x-3},${y1+3}`}
+const SP={a:hs(4,7,33),g:hs(35,7,33),d:hs(66,7,33),f:vs(4,7,33),b:vs(36,7,33),e:vs(4,37,63),c:vs(36,37,63)};
+function segDigit(n,x){return `<g transform="translate(${x} 0) skewX(-6)">`+Object.keys(SP).map(k=>`<polygon points="${SP[k]}" class="${SEG[n].includes(k)?'seg':'off'}"/>`).join('')+'</g>'}
+function lcd(d,f){
+  const s=pad(d.getHours())+pad(d.getMinutes()),sec=d.getSeconds();
+  const svg=`<svg viewBox="0 0 196 72" style="width:100%">${segDigit(+s[0],2)}${segDigit(+s[1],46)}<rect x="93" y="20" width="6" height="6" class="${sec%2?'seg':'off'}"/><rect x="90" y="46" width="6" height="6" class="${sec%2?'seg':'off'}"/>${segDigit(+s[2],106)}${segDigit(+s[3],150)}</svg>`;
+  const days=['MO','DI','MI','DO','FR','SA','SO'].map((x,i)=>`<span class="${(d.getDay()+6)%7===i?'on':''}">${x}</span>`).join('');
+  const secBar=`<svg viewBox="0 0 120 8" style="width:${u(f==='S'?60:120)}">${Array.from({length:12},(_,i)=>`<rect x="${i*10}" y="0" width="8" height="8" class="${i<=Math.floor(sec/5)?'seg':'off'}"/>`).join('')}</svg>`;
+  return `<div class="wd ${f} lcd"><div class="panel"><div class="days">${days}</div>${svg}<div class="row2"><span>${pad(d.getDate())}.${pad(d.getMonth()+1)}. · KW${kw(d)}</span>${f==='S'?'':secBar}</div></div></div>`;
+}
+
+/* ── 3 Sonnenbogen ── */
+const RISE=7*60+51, SET=15*60+56;
+function skyColors(m){
+  const K=[[0,'#0b1026','#1b1f4a'],[360,'#1d1f55','#3a2a6b'],[450,'#3b3a8a','#f08a6b'],[540,'#4f8fe8','#bfe3ff'],[720,'#3d8bff','#a5d3ff'],[870,'#5c86d6','#ffc48a'],[960,'#6b4fb8','#ff7f5a'],[1050,'#241b55','#7a3f8a'],[1200,'#121640','#2b2160'],[1440,'#0b1026','#1b1f4a']];
+  let i=0;while(K[i+1][0]<m)i++;const a=K[i],b=K[i+1],t=(m-a[0])/(b[0]-a[0]);
+  const mix=(x,y)=>{const p=parseInt(x.slice(1),16),q=parseInt(y.slice(1),16),c=s=>Math.round(((p>>s)&255)+((((q>>s)&255)-((p>>s)&255))*t));return `rgb(${c(16)},${c(8)},${c(0)})`};
+  return [mix(a[1],b[1]),mix(a[2],b[2])];
+}
+function sunarc(d,f){
+  const m=mins(d),[c1,c2]=skyColors(m),day=m>=RISE&&m<=SET,t=Math.min(1,Math.max(0,(m-RISE)/(SET-RISE)));
+  const W=300,H=f==='M'?74:f==='L'?200:260,cx=150,base=H-22,rx=125,ry=Math.max(30,H-58);
+  const pt=tt=>{const th=Math.PI*(1-tt);return [cx+rx*Math.cos(th),base-ry*Math.sin(th)]};
+  let trav='';for(let k=0;k<=40;k++){const [x,y]=pt(t*k/40);trav+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  const [sx,sy]=pt(t);
+  const left=day?SET-m:(m<RISE?RISE-m:1440-m+RISE);
+  const info=day?`Noch ${Math.floor(left/60)} h ${Math.round(left%60)} min Tageslicht`:`Sonnenaufgang in ${Math.floor(left/60)} h ${Math.round(left%60)} min`;
+  const svg=`<svg viewBox="0 0 ${W} ${H}"><path d="M${cx-rx} ${base} A${rx} ${ry} 0 0 1 ${cx+rx} ${base}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="3 5"/>${day?`<path d="${trav}" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-linecap="round"/>`:''}<line x1="8" y1="${base}" x2="${W-8}" y2="${base}" stroke="rgba(255,255,255,.5)" stroke-width="1"/>${day?`<circle cx="${sx}" cy="${sy}" r="16" fill="#ffd98a" opacity=".25"/><circle cx="${sx}" cy="${sy}" r="8" fill="#ffe7a8"/>`:`<circle cx="${cx}" cy="${base+12}" r="6" fill="#dfe4ff" opacity=".7"/>`}<text x="${cx-rx}" y="${base+15}" fill="rgba(255,255,255,.75)" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle">↑ 07:51</text><text x="${cx+rx}" y="${base+15}" fill="rgba(255,255,255,.75)" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle">↓ 15:56</text></svg>`;
+  return `<div class="wd ${f} sun" style="background:linear-gradient(170deg,${c1},${c2})"><div class="pad" style="bottom:auto"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="t" style="font-size:${u(f==='M'?40:f==='L'?64:84)}">${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="cap" style="opacity:.8;text-align:right">${DS[d.getDay()]} ${d.getDate()}. ${MS[d.getMonth()]}<br><br>Berlin</div></div><div class="info" style="margin-top:${u(4)}">${info}</div></div>${svg}</div>`;
+}
+
+/* ── 4 Orbit ── */
+function orbit(d,f){
+  const h=(d.getHours()%12+d.getMinutes()/60)*30,m=(d.getMinutes()+d.getSeconds()/60)*6,s=d.getSeconds()*6;
+  const pol=(r,a)=>[50+r*Math.sin(a*Math.PI/180),50-r*Math.cos(a*Math.PI/180)];
+  const [hx,hy]=pol(26,h),[mx,my]=pol(41,m),[sx,sy]=[mx+6*Math.sin(s*Math.PI/180),my-6*Math.cos(s*Math.PI/180)];
+  let stars='';const r=(i=>()=>(i=(i*9301+49297)%233280)/233280)(7);for(let i=0;i<40;i++)stars+=`<circle cx="${(r()*100).toFixed(1)}" cy="${(r()*100).toFixed(1)}" r="${(r()*.5+.15).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.1).toFixed(2)}"/>`;
+  const vb=f==='M'?'-60 0 220 100':f==='X'?'0 -40 100 180':'0 0 100 100';
+  const svg=`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${stars}<circle cx="50" cy="50" r="26" fill="none" stroke="rgba(180,190,255,.18)" stroke-width=".6"/><circle cx="50" cy="50" r="41" fill="none" stroke="rgba(180,190,255,.18)" stroke-width=".6"/><circle cx="50" cy="50" r="9" fill="#ffcf5a" opacity=".18"/><circle cx="50" cy="50" r="5.5" fill="#ffd56b"/><circle cx="${hx}" cy="${hy}" r="4.2" fill="#ff6f91"/><circle cx="${mx}" cy="${my}" r="2.8" fill="#7fd6ff"/><circle cx="${mx}" cy="${my}" r="6" fill="none" stroke="rgba(127,214,255,.25)" stroke-width=".4"/><circle cx="${sx}" cy="${sy}" r="1" fill="#fff"/></svg>`;
+  const lab=f==='S'?'':`<div class="lab cap" style="font-size:${u(12)}">${pad(d.getHours())}:${pad(d.getMinutes())} · ${DS[d.getDay()]} ${d.getDate()}. ${MS[d.getMonth()]}</div>`;
+  return `<div class="wd ${f} orb">${svg}${lab}</div>`;
+}
+
+/* ── 5 Poster ── */
+function poster(d,f){
+  const H=pad(d.getHours()),M=pad(d.getMinutes());
+  const vert=`${DAY[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
+  if(f==='M')return `<div class="wd M pos"><div class="grid"></div><div class="dot" style="width:${u(62)};height:${u(62)};right:${u(36)};top:${u(-14)}"></div><div class="pad" style="display:flex;align-items:flex-end;gap:${u(6)}"><span class="n" style="font-size:${u(140)}">${H}</span><span class="n o" style="font-size:${u(140)}">${M}</span></div><div class="vert" style="right:${u(12)};bottom:${u(14)}">${vert}</div></div>`;
+  const big=f==='X'?250:190;
+  return `<div class="wd ${f} pos"><div class="grid"></div><div class="dot" style="width:${u(f==='X'?150:110)};height:${u(f==='X'?150:110)};right:${u(-26)};top:${u(f==='X'?150:96)}"></div><div class="pad" style="display:flex;flex-direction:column;justify-content:flex-end"><span class="n" style="font-size:${u(big)}">${H}</span><span class="n o" style="font-size:${u(big)}">${M}</span><div class="cap" style="margin-top:${u(14)};display:flex;justify-content:space-between"><span>KW ${kw(d)}</span><span style="color:#e63b2e">${MS[d.getMonth()]} ${d.getFullYear()}</span></div></div><div class="vert" style="right:${u(14)};top:${u(16)}">${vert}</div></div>`;
+}
+
+/* ── 6 Abfahrt ── */
+const EV=[['09:30','Stand-up','Raum 2'],['12:15','Mittagessen','Kantine'],['14:00','Design-Review','Raum 3'],['16:30','Kita abholen',''],['18:30','Laufen','Park'],['20:00','Abendessen','Küche'],['21:30','Serie','Sofa'],['23:00','Schlafen','']];
+function departures(d,f){
+  const now=d.getHours()*60+d.getMinutes();
+  const rows=EV.map(e=>{const [hh,mm]=e[0].split(':').map(Number);return {m:hh*60+mm,e}}).filter(r=>r.m>=now-10);
+  const list=(rows.length?rows:EV.map(e=>({m:0,e}))).slice(0,f==='M'?3:f==='L'?8:13);
+  const st=r=>{const diff=r.m-now;if(diff<=0&&diff>-10)return '<span class="s now">JETZT</span>';if(r.e[1]==='Kita abholen')return '<span class="s late">+5</span>';return `<span class="s">in ${diff>=60?Math.floor(diff/60)+' h':diff+' min'}</span>`};
+  return `<div class="wd ${f} dep"><div class="pad"><div class="hd"><b>ABFAHRT</b><span>${pad(d.getHours())}:${pad(d.getMinutes())}</span></div>${list.map(r=>`<div class="r"><span>${r.e[0]}</span><span class="d">${r.e[1]}${r.e[2]&&f!=='M'?` · ${r.e[2]}`:''}</span>${st(r)}</div>`).join('')}</div></div>`;
+}
+
+/* ── 7 Binär ── */
+function binary(d){
+  const ds=(pad(d.getHours())+pad(d.getMinutes())).split('').map(Number),rows=[2,4,3,4];
+  const cols=ds.map((n,i)=>`<div class="col">${Array.from({length:rows[i]},(_,b)=>`<i class="${(n>>b)&1?'on':''}"></i>`).join('')}</div>`).join('');
+  return `<div class="wd S bin"><div class="bits">${[1,2,4,8].map(x=>`<span>${x}</span>`).join('')}</div><div class="cols">${cols}</div><div class="lab">${ds.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
+}
+
+/* ── 8 Mond ── */
+function moonPhase(d){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);let f=((d-ref)/864e5/syn)%1;if(f<0)f+=1;return f}
+const PH=['Neumond','Zunehmende Sichel','Erstes Viertel','Zunehmender Mond','Vollmond','Abnehmender Mond','Letztes Viertel','Abnehmende Sichel'];
+function moonSVG(f,size){
+  const rx=Math.abs(Math.cos(2*Math.PI*f))*40,ls=f<.5?1:0,ts=(f<.25||(f>.5&&f<.75))?0:1;
+  return `<svg class="m" viewBox="0 0 100 100" style="width:${size};height:${size}"><defs><radialGradient id="ml" cx="40%" cy="35%"><stop offset="0" stop-color="#fbf8ef"/><stop offset="1" stop-color="#cfc8b4"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="#fff" opacity=".05"/><circle cx="50" cy="50" r="40" fill="#23263a"/><path d="M50 10 A40 40 0 0 ${ls} 50 90 A${rx.toFixed(2)} 40 0 0 ${ts} 50 10" fill="url(#ml)"/><g fill="#000" opacity=".07"><circle cx="38" cy="36" r="7"/><circle cx="60" cy="58" r="9"/><circle cx="44" cy="66" r="4"/><circle cx="64" cy="30" r="3.5"/></g></svg>`;
+}
+function moon(d,f){
+  const ph=moonPhase(d),ill=Math.round((1-Math.cos(2*Math.PI*ph))/2*100),name=PH[Math.round(ph*8)%8],next=Math.round(((ph<.5?.5:1.5)-ph)*29.53);
+  if(f==='S')return `<div class="wd S moon">${moonSVG(ph,u(80)).replace('class="m"',`class="m" style="right:${u(-4)};top:${u(-4)};position:absolute"`)}<div class="pad" style="display:flex;flex-direction:column;justify-content:flex-end"><div class="nm">${name}</div><div class="cap" style="opacity:.6;margin-top:${u(5)}">${ill}% beleuchtet</div></div></div>`;
+  return `<div class="wd M moon"><div style="position:absolute;left:${u(14)};top:${u(14)}">${moonSVG(ph,u(130))}</div><div class="pad" style="left:${u(160)};display:flex;flex-direction:column;justify-content:space-between"><div class="cap" style="opacity:.6">${DS[d.getDay()]} ${d.getDate()}. ${MS[d.getMonth()]}</div><div><div class="nm" style="font-size:${u(26)}">${name}</div><div class="cap" style="opacity:.6;margin-top:${u(6)}">${ill}% · ${ph<.5?'Vollmond':'Neumond'} in ${next} T</div></div><div style="font:300 ${u(30)}/1 var(--disp)">${pad(d.getHours())}:${pad(d.getMinutes())}</div></div></div>`;
+}
+
+/* ── 9 Himmel ── */
+function sky(d,f){
+  const m=mins(d),[c1,c2]=skyColors(m),day=m>=RISE&&m<=SET;
+  const t=day?(m-RISE)/(SET-RISE):0.5,top=day?(70-Math.sin(Math.PI*t)*55):20;
+  const disc=day?`<div class="disc" style="width:${u(34)};height:${u(34)};left:${10+t*70}%;top:${top}%;background:#fff3c4;box-shadow:0 0 ${u(30)} ${u(10)} rgba(255,230,160,.45)"></div>`:`<div class="disc" style="width:${u(22)};height:${u(22)};right:18%;top:16%;background:#e9ecff;box-shadow:0 0 ${u(18)} rgba(220,225,255,.5)"></div>`;
+  const fs=f==='S'?58:f==='M'?82:120;
+  return `<div class="wd ${f} sky" style="background:linear-gradient(175deg,${c1},${c2})">${disc}<div class="pad" style="display:flex;flex-direction:column;justify-content:flex-end"><div class="t" style="font-size:${u(fs)}">${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="cap" style="opacity:.85;margin-top:${u(4)}">${DAY[d.getDay()]} · ${d.getDate()}. ${MON[d.getMonth()]}</div></div></div>`;
+}
+
+/* ── 10 Zählwerk ── */
+function counter(d){
+  const ds=(pad(d.getHours())+pad(d.getMinutes())).split('').map(Number),max=[2,9,5,9];
+  const roll=(n,i)=>{const prev=(n+max[i])%(max[i]+1),next=(n+1)%(max[i]+1);return `<div class="roll"><div class="strip"><span>${prev}</span><span>${n}</span><span>${next}</span></div></div>`};
+  const sc=[[8,8],[8,143],[323,8],[323,143]].map(([x,y])=>`<i style="left:${u(x)};top:${u(y)}"></i>`).join('');
+  return `<div class="wd M ctr"><div class="screws">${sc}</div><div class="cap" style="position:absolute;left:${u(18)};top:${u(12)};color:#a9a9b0">Zählwerk · ${DS[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.</div><div class="rolls">${roll(ds[0],0)}${roll(ds[1],1)}<div class="gap"></div>${roll(ds[2],2)}${roll(ds[3],3)}</div><div class="lbls cap"><span>Stunden</span><span>Minuten</span></div></div>`;
+}
+
+/* ── 11 Weltzeit ── */
+const CITIES=[['Berlin','Europe/Berlin'],['New York','America/New_York'],['Tokio','Asia/Tokyo'],['Sydney','Australia/Sydney'],['San Francisco','America/Los_Angeles'],['Dubai','Asia/Dubai']];
+function world(d,f){
+  const loc=d.getTimezoneOffset();
+  const rows=CITIES.slice(0,f==='M'?3:6).map(([n,tz])=>{
+    const p=new Intl.DateTimeFormat('de-DE',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+    const [hh,mm]=p.split(':').map(Number),there=hh*60+mm,diff=Math.round(((there-(d.getHours()*60+d.getMinutes()))+1440*1.5)%1440-720)/60;
+    const isDay=hh>=7&&hh<18;
+    const bar=f==='M'?'':`<div class="bar" style="background:linear-gradient(90deg,#2b2f4a 0 29%,#f3c467 29% 75%,#2b2f4a 75%)"><i style="left:${(there/1440*100).toFixed(1)}%"></i></div>`;
+    return `<div class="row"><div class="c">${isDay?'☀︎':'☾'} ${n}<small>${diff===0?'Lokal':(diff>0?'+':'')+diff+' h'}</small></div><div class="tm">${p}</div>${bar}</div>`;
+  }).join('');
+  return `<div class="wd ${f} wz"><div class="pad">${rows}</div></div>`;
+}
+
+/* ── 12 Countdown ── */
+function countdown(d,f){
+  const y=d.getFullYear();let target=new Date(y,11,24);if(d>new Date(y,11,24,23,59))target=new Date(y+1,11,24);
+  const days=Math.ceil((target-new Date(y,d.getMonth(),d.getDate()))/864e5);
+  if(f==='S')return `<div class="wd S cd"><div class="pad" style="display:flex;flex-direction:column;justify-content:space-between"><div class="cap" style="opacity:.75">✦ Countdown</div><div><div class="n">${days}</div><div style="font:italic 400 ${u(17)}/1.1 var(--serif);margin-top:${u(4)}">Tage bis<br>Heiligabend</div></div></div></div>`;
+  const dg=Array.from({length:24},(_,i)=>`<i class="${i+1<d.getDate()?'p':i+1===d.getDate()&&d.getMonth()===11?'t':''}"></i>`).join('');
+  return `<div class="wd M cd"><div class="pad" style="display:grid;grid-template-columns:1fr ${u(150)};gap:${u(16)}"><div style="display:flex;flex-direction:column;justify-content:space-between"><div class="cap" style="opacity:.75">✦ Countdown</div><div><div class="n">${days}</div><div style="font:italic 400 ${u(19)}/1.1 var(--serif);margin-top:${u(4)}">Tage bis Heiligabend</div></div></div><div style="display:flex;flex-direction:column;justify-content:center;gap:${u(8)}"><div class="cap" style="opacity:.75">Advent</div><div class="dg">${dg}</div></div></div></div>`;
+}
+
+/* ── 13 Lineal ── */
+function ruler(d){
+  const m=mins(d),pxPerMin=1.6;let ticks='';
+  for(let t=Math.floor(m/5)*5-110;t<=m+110;t+=5){const x=(t-m)*pxPerMin,major=t%60===0,mid=t%15===0;
+    ticks+=`<div class="tk" style="left:${u(x)};height:${u(major?28:mid?18:10)}"></div>`;if(major)ticks+=`<div class="tl" style="left:${u(x)}">${pad(((t/60)%24+24)%24)}:00</div>`;else if(t%30===0)ticks+=`<div class="tl" style="left:${u(x)};opacity:.5;font-size:${u(9)}">:30</div>`}
+  return `<div class="wd M rul"><div class="pad" style="bottom:auto;display:flex;justify-content:space-between;align-items:flex-start"><div class="t">${pad(d.getHours())}:${pad(d.getMinutes())}</div><div class="cap" style="text-align:right;line-height:1.4">${DAY[d.getDay()]}<br>${d.getDate()}. ${MON[d.getMonth()]}</div></div><div class="win"><div class="tape">${ticks}</div><div class="needle"></div></div></div>`;
+}
+
+/* ── 14 Sanduhr ── */
+function hourglass(d){
+  const p=(d.getMinutes()+d.getSeconds()/60)/60,left=60-d.getMinutes();
+  const topY=10+p*48,botH=p*44;
+  const svg=`<svg viewBox="0 0 70 134"><defs><clipPath id="hgT"><path d="M12 8 H58 L37 64 H33 Z"/></clipPath><clipPath id="hgB"><path d="M33 70 H37 L58 126 H12 Z"/></clipPath></defs><rect x="6" y="2" width="58" height="6" rx="3" fill="#6b4a2a"/><rect x="6" y="126" width="58" height="6" rx="3" fill="#6b4a2a"/><path d="M12 8 H58 L37 64 V70 L58 126 H12 L33 70 V64 Z" fill="rgba(255,255,255,.35)" stroke="rgba(59,42,23,.35)" stroke-width="1"/><rect x="0" y="${topY}" width="70" height="${64-topY}" fill="#c8913f" clip-path="url(#hgT)"/><rect x="0" y="${126-botH}" width="70" height="${botH}" fill="#c8913f" clip-path="url(#hgB)"/><line x1="35" y1="64" x2="35" y2="${126-botH}" stroke="#c8913f" stroke-width="1.2" stroke-dasharray="2 2"/></svg>`;
+  return `<div class="wd S hg">${svg}<div class="info"><div class="cap" style="opacity:.6">${pad(d.getHours())}:${pad(d.getMinutes())}</div><div><div class="big">${left}</div><div class="cap" style="margin-top:${u(4)};opacity:.7">min übrig</div></div></div></div>`;
+}
+
+/* ── T1 Schwebend: nur Ziffern, kein Hintergrund ── */
+function floating(d,f){
+  const H=pad(d.getHours()),M=pad(d.getMinutes()),date=`${DAY[d.getDay()]} · ${d.getDate()}. ${MON[d.getMonth()]}`;
+  if(f==='S')return `<div class="wd S clear"><div class="pad" style="display:flex;flex-direction:column;justify-content:center"><div class="fl-n" style="font-size:${u(78)}">${H}</div><div class="fl-n" style="font-size:${u(78)};margin-top:${u(4)}">${M}</div></div></div>`;
+  const fs=f==='M'?150:f==='L'?230:300;
+  return `<div class="wd ${f} clear"><div class="pad" style="display:flex;flex-direction:column;justify-content:${f==='M'?'center':'flex-end'};${f==='M'?'':'gap:'+u(14)}"><div class="fl-n" style="font-size:${u(fs)};display:flex;gap:${u(f==='M'?14:20)};${f==='X'?'flex-direction:column':''}"><span>${H}</span><span>${M}</span></div><div class="fl-c" style="${f==='M'?'margin-top:'+u(10):''}">${date}</div></div></div>`;
+}
+/* ── T2 Glas: Liquid-Glass-Karte ── */
+function glassW(d,f){
+  const H=pad(d.getHours()),M=pad(d.getMinutes());
+  if(f==='S')return `<div class="wd S glass"><div class="pad" style="display:flex;flex-direction:column;justify-content:space-between"><div class="cap" style="opacity:.85">${DS[d.getDay()]} ${d.getDate()}. ${MS[d.getMonth()]}</div><div style="font:300 ${u(58)}/.85 var(--disp)">${H}:${M}</div></div></div>`;
+  return `<div class="wd ${f} glass"><div class="pad" style="display:flex;justify-content:space-between;align-items:center"><div style="font:300 ${u(96)}/.85 var(--disp)">${H}:${M}</div><div style="text-align:right"><div style="font:700 ${u(22)}/1 var(--disp);text-transform:uppercase">${DAY[d.getDay()]}</div><div class="cap" style="opacity:.8;margin-top:${u(6)}">${d.getDate()}. ${MS[d.getMonth()]} · KW ${kw(d)}</div></div></div></div>`;
+}
+/* ── T3 Schablone: Ziffern als Loch in der Karte ── */
+let koId=0;
+function stencil(d,f){
+  const id='ko'+(koId++),H=pad(d.getHours()),M=pad(d.getMinutes());
+  const vb=f==='S'?'0 0 158 158':'0 0 338 158';
+  const txt=f==='S'?`<text x="18" y="76" font-family="Big Shoulders Display" font-weight="900" font-size="82">${H}</text><text x="18" y="146" font-family="Big Shoulders Display" font-weight="900" font-size="82">${M}</text>`:`<text x="18" y="142" font-family="Big Shoulders Display" font-weight="900" font-size="118" letter-spacing="-1">${H}:${M}</text>`;
+  const lab=f==='S'?`<text x="140" y="26" text-anchor="end" font-family="JetBrains Mono" font-weight="800" font-size="10" fill="#1a1814" letter-spacing="1.2">${DS[d.getDay()]}</text>`:`<text x="318" y="24" text-anchor="end" font-family="JetBrains Mono" font-weight="800" font-size="10.5" fill="#1a1814" letter-spacing="1.3">${DAY[d.getDay()].toUpperCase()} ${d.getDate()}.${d.getMonth()+1}.</text>`;
+  return `<div class="wd ${f} ko" style="box-shadow:0 ${u(10)} ${u(30)} rgba(0,0,0,.3)"><svg viewBox="${vb}" preserveAspectRatio="none"><defs><mask id="${id}"><rect width="100%" height="100%" fill="#fff"/><g fill="#000">${txt}</g></mask></defs><rect width="100%" height="100%" fill="rgba(246,242,234,.94)" mask="url(#${id})"/>${lab}</svg></div>`;
+}
+/* ── T4 Kontur: Umrissziffern + Minutenring ── */
+function outline(d,f){
+  const H=pad(d.getHours()),M=pad(d.getMinutes()),p=(d.getMinutes()+d.getSeconds()/60)/60,c=2*Math.PI*46;
+  if(f==='S')return `<div class="wd S clear"><svg viewBox="0 0 100 100" style="position:absolute;inset:${u(6)};width:calc(100% - ${u(12)});height:calc(100% - ${u(12)})"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 2px rgba(0,0,0,.4))"/></svg><div class="fill" style="display:grid;place-items:center"><div class="outline-n" style="font-size:${u(64)}">${H}</div></div><div class="fl-c" style="position:absolute;bottom:${u(30)};left:0;right:0;text-align:center;font-size:${u(10)}">:${M}</div></div>`;
+  return `<div class="wd ${f} clear"><div class="pad" style="display:flex;align-items:center;justify-content:space-between"><div class="outline-n" style="font-size:${u(f==='M'?130:190)}">${H}<span style="-webkit-text-stroke-color:rgba(255,255,255,.5)">${M}</span></div><div class="fl-c" style="writing-mode:vertical-rl">${DAY[d.getDay()]} ${d.getDate()}.${d.getMonth()+1}.</div></div></div>`;
+}
+/* ── T5 Band: nur ein Milchglas-Streifen ── */
+function bandW(d,f){
+  const H=pad(d.getHours()),M=pad(d.getMinutes()),y=f==='S'?54:f==='M'?44:130,h=f==='S'?56:70;
+  return `<div class="wd ${f} clear"><div class="band" style="top:${u(y)};height:${u(h)}"></div><div style="position:absolute;left:${u(16)};right:${u(16)};top:${u(y)};height:${u(h)};display:flex;align-items:center;justify-content:space-between"><span style="font:300 ${u(f==='S'?40:52)}/1 var(--disp);text-shadow:0 1px ${u(8)} rgba(0,0,0,.25)">${H}:${M}</span><span class="fl-c" style="font-size:${u(10)};text-align:right;line-height:1.5">${DS[d.getDay()]}<br>${d.getDate()}. ${MS[d.getMonth()]}</span></div></div>`;
+}
+
+const V=[
+  {id:'float',name:'Schwebend',desc:'Kein Hintergrund, nur schlanke Ziffern mit weichem Schatten direkt auf dem Wallpaper.',fams:['S','M','L','X'],fn:floating,tags:['Transparent','Uhr'],duo:true,clear:'aurora'},
+  {id:'glass',name:'Glas',desc:'Liquid-Glass-Karte mit Lichtkante und Spiegelung. Passt zum Klar-Modus ab iOS 26.',fams:['S','M'],fn:glassW,tags:['Transparent','iOS 26'],clear:'dusk'},
+  {id:'stencil',name:'Schablone',desc:'Eine Papierkarte, aus der die Uhrzeit ausgestanzt ist. Durch die Ziffern sieht man das Wallpaper.',fams:['S','M'],fn:stencil,tags:['Transparent','Typo'],clear:'flow'},
+  {id:'outline',name:'Kontur',desc:'Nur Umrisse der Ziffern, dazu ein feiner Ring, der die Minuten der Stunde füllt.',fams:['S','M','L'],fn:outline,tags:['Transparent','Minimal'],clear:'noir'},
+  {id:'band',name:'Band',desc:'Ein einzelner Milchglas-Streifen quer durchs Widget, der Rest bleibt frei.',fams:['S','M','L'],fn:bandW,tags:['Transparent'],clear:'bauhaus'},
+  {id:'nixie',name:'Nixie',desc:'Glimmröhren mit warmem Glühen. Die anderen Ziffern stehen als Geister im Glas.',fams:['S','M','L','X'],fn:nixie,tags:['Uhr','Nachttisch'],duo:true},
+  {id:'lcd',name:'LCD',desc:'Siebensegment-Display mit Geistersegmenten, Wochentagsleiste und blinkendem Doppelpunkt.',fams:['S','M'],fn:lcd,tags:['Uhr','Retro']},
+  {id:'sun',name:'Sonnenbogen',desc:'Die Sonne wandert auf ihrem Bogen, der Himmel färbt sich mit. Zeigt, wie viel Tageslicht bleibt.',fams:['M','L','X'],fn:sunarc,tags:['Uhr','Ort'],duo:true},
+  {id:'orbit',name:'Orbit',desc:'Stunde und Minute als Planeten um eine Sonne, die Sekunde als Mond.',fams:['S','M','L','X'],fn:orbit,tags:['Uhr','Analog'],duo:true},
+  {id:'poster',name:'Poster',desc:'Schweizer Plakat-Typografie: massive Stunde, konturierte Minute, roter Punkt, Raster.',fams:['M','L','X'],fn:poster,tags:['Uhr','Typo'],duo:true},
+  {id:'dep',name:'Abfahrt',desc:'Deine Termine als Abfahrtstafel mit Countdown, Verspätung und „Jetzt“-Blinker.',fams:['M','L','X'],fn:departures,tags:['Kalender','Nutzwert'],duo:true},
+  {id:'bin',name:'Binär',desc:'Stunden und Minuten in Bits. Für Nerds, mit Spickzettel darunter.',fams:['S'],fn:binary,tags:['Uhr','Nerd']},
+  {id:'moon',name:'Mond',desc:'Aktuelle Mondphase, berechnet auf dem Gerät, mit Beleuchtung und nächstem Voll-/Neumond.',fams:['S','M'],fn:moon,tags:['Astronomie']},
+  {id:'sky',name:'Himmel',desc:'Minimal: nur die Uhrzeit, der Hintergrund folgt den Farben des Himmels über den Tag.',fams:['S','M','L'],fn:sky,tags:['Uhr','Minimal']},
+  {id:'ctr',name:'Zählwerk',desc:'Mechanische Ziffernrollen mit Zylinder-Schattierung und Schrauben im Gehäuse.',fams:['M'],fn:counter,tags:['Uhr','Retro']},
+  {id:'world',name:'Weltzeit',desc:'Mehrere Städte mit Tag/Nacht-Leiste und Zeitverschiebung.',fams:['M','L'],fn:world,tags:['Uhr','Reisen']},
+  {id:'cd',name:'Countdown',desc:'Tage bis zu einem Ereignis. Saisonal mit Adventsraster, frei wählbares Ziel.',fams:['S','M'],fn:countdown,tags:['Saisonal']},
+  {id:'ruler',name:'Lineal',desc:'Die Zeit läuft als Maßband unter einer Nadel durch. Gelb wie ein Zollstock.',fams:['M'],fn:ruler,tags:['Uhr','Verspielt']},
+  {id:'hg',name:'Sanduhr',desc:'Der Sand der aktuellen Stunde rieselt nach unten. Zeigt die Minuten bis zur vollen Stunde.',fams:['S'],fn:hourglass,tags:['Uhr','Fokus']},
+];
+const FN={S:'KLEIN',M:'MITTEL',L:'GROSS',X:'EXTRAGROSS HOCH · DUO'};
+
+function build(){
+  document.getElementById('cat').innerHTML=V.map(v=>`<div class="card"><div class="stage${v.clear?' wall':''}"${v.clear?` data-wall="${v.clear}" data-ar="0.42"`:''}>${v.fams.map(f=>`<div><div data-v="${v.id}" data-f="${f}"></div><span class="fl">${FN[f]}</span></div>`).join('')}</div><div class="meta"><div><h3>${v.name}</h3><p>${v.desc}</p></div><div class="tags">${v.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${v.duo?'<span class="tag tduo">Duo</span>':''}</div></div></div>`).join('');
+  const S=[
+    {t:'Nachttisch',p:'Nixie, Mond und Sanduhr. Warm, ruhig, mit wenig Licht.',w:'noir',html:`<div data-v="nixie" data-f="M"></div><div class="row"><div data-v="moon" data-f="S"></div><div data-v="hg" data-f="S"></div></div><div data-v="sun" data-f="M"></div>`},
+    {t:'Plakat',p:'Ein einziges Poster-Widget in „Extragroß hoch“ füllt den Screen.',w:'paper',html:`<div data-v="poster" data-f="X"></div>`},
+    {t:'Arbeitstag',p:'Termine als Abfahrtstafel, darunter die Weltzeit.',w:'flow',html:`<div data-v="dep" data-f="L"></div><div data-v="world" data-f="M"></div>`},
+    {t:'Klar',p:'Transparent: schwebende Ziffern, darunter Glas, Kontur und Band. Das Wallpaper bleibt sichtbar.',w:'aurora',html:`<div data-v="float" data-f="L"></div><div class="row"><div data-v="outline" data-f="S"></div><div data-v="glass" data-f="S"></div></div>`},
+  ];
+  document.getElementById('scenes').innerHTML=S.map((s,i)=>`<div class="scene"><div class="duo"><div class="screen" data-wall="${s.w}"><div class="duo-ui">${s.html}</div><div class="sb js-t"></div><div class="cam"></div><div class="dock"><i></i><i></i><i></i></div></div></div><h3>${s.t}</h3><p>${s.p}</p></div>`).join('');
+}
+function tick(){
+  const d=new Date();
+  document.querySelectorAll('[data-v]').forEach(el=>{const v=V.find(x=>x.id===el.dataset.v);el.innerHTML=v.fn(d,el.dataset.f)});
+  document.querySelectorAll('.js-t').forEach(e=>e.textContent=`${d.getHours()}:${pad(d.getMinutes())}`);
+}
+build();tick();setInterval(tick,1000);
+requestAnimationFrame(()=>document.querySelectorAll('[data-wall]').forEach(el=>{const w=Math.round(el.clientWidth*Math.min(2,devicePixelRatio||1))||600;const h=Math.round(w*(el.dataset.ar?+el.dataset.ar:678/466));el.style.backgroundImage=`url(${WP.dataURL(el.dataset.wall,w,h,undefined,.85)})`}));
+</script>
+</body>
+</html>

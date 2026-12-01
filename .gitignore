@@ -1,0 +1,10 @@
+# Build-Ausgaben
+Kachel/build/
+Kachel/snapshots/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.DS_Store
+
+# Erzeugte Wallpapers in voller Größe (Kopie liegt in Kachel/Resources/Wallpapers, neu erzeugen mit design/export.py)
+/wallpapers/

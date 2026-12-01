@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="wallpapers.js"></script></head><body>
+<script>
+const sizes = (new URLSearchParams(location.search).get('sizes') || 'iphone:1320x2868,duo:2880x1800').split(',');
+for (const it of WP.list) for (const s of sizes) {
+  const [name, wh] = s.split(':'); const [w, h] = wh.split('x').map(Number);
+  const pre = document.createElement('pre'); pre.id = `${it.id}-${name}`;
+  pre.textContent = WP.dataURL(it.id, w, h, undefined, .92); document.body.appendChild(pre);
+}
+</script></body></html>

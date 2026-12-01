@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kachel – Widget-Konzepte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@200;300;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0b0b0e;--panel:#131318;--line:#25252d;--tx:#ecebe6;--mut:#8e8d97;--hi:#ff5a8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+
+/* ── Themes (gelten für alle Widgets) ───────────────────── */
+body{--f-display:'Big Shoulders Display','Antonio',sans-serif;--f-ui:'Space Grotesk',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;--f-serif:'Instrument Serif',Georgia,serif;--w-blur:22px}
+body[data-theme=dusk]{--w-bg:rgba(20,18,34,.55);--w-bg2:rgba(255,255,255,.07);--w-fg:#f3f0ea;--w-dim:rgba(243,240,234,.55);--w-acc:#ff5a8a;--w-acc2:#8d8bff;--on-acc:#fff;--w-border:rgba(255,255,255,.09);--clock:#ece6da;--card-bg:#17151f;--card-fg:#f3efe6;--grille:rgba(0,0,0,.5);--key:linear-gradient(#3a3846,#25232f);--status:#fff}
+body[data-theme=aurora]{--w-bg:rgba(255,255,255,.08);--w-bg2:rgba(255,255,255,.08);--w-fg:#fff;--w-dim:rgba(255,255,255,.55);--w-acc:#2ef2c3;--w-acc2:#9b7bff;--on-acc:#03201a;--w-border:rgba(255,255,255,.15);--clock:#eafff8;--card-bg:rgba(0,0,0,.35);--card-fg:#eafff8;--grille:rgba(0,0,0,.45);--key:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.06));--status:#fff}
+body[data-theme=paper]{--w-bg:rgba(255,252,246,.82);--w-bg2:rgba(30,27,23,.06);--w-fg:#1e1b17;--w-dim:rgba(30,27,23,.5);--w-acc:#e4572e;--w-acc2:#1f3a5f;--on-acc:#fff;--w-border:rgba(0,0,0,.06);--clock:#1e1b17;--card-bg:#1e1b17;--card-fg:#f6f1e7;--grille:rgba(30,27,23,.35);--key:linear-gradient(#fffdf8,#e9e2d4);--status:#1e1b17}
+body[data-theme=bauhaus]{--w-bg:#efe7d8;--w-bg2:rgba(21,21,21,.07);--w-fg:#151515;--w-dim:rgba(21,21,21,.5);--w-acc:#e4572e;--w-acc2:#1f3a5f;--on-acc:#fff;--w-border:rgba(0,0,0,.0);--clock:#151515;--card-bg:#1f3a5f;--card-fg:#efe7d8;--grille:rgba(21,21,21,.4);--key:linear-gradient(#f3a712,#d98f04);--status:#151515;--w-blur:0px}
+body[data-theme=phosphor]{--f-display:'Doto',monospace;--f-ui:'JetBrains Mono',monospace;--w-bg:rgba(2,16,7,.72);--w-bg2:rgba(80,255,140,.08);--w-fg:#a8ffbf;--w-dim:rgba(168,255,191,.5);--w-acc:#3dff7a;--w-acc2:#ffd23d;--on-acc:#021a08;--w-border:rgba(80,255,140,.25);--clock:#7dff9f;--card-bg:rgba(0,0,0,.55);--card-fg:#7dff9f;--grille:rgba(80,255,140,.3);--key:linear-gradient(rgba(80,255,140,.16),rgba(80,255,140,.05));--status:#a8ffbf}
+
+/* ── Seitenrahmen ───────────────────────────────────────── */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{font-family:'Big Shoulders Display','Antonio',sans-serif;font-weight:900;font-size:26px;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.logo i{width:20px;height:20px;border-radius:6px;background:conic-gradient(from 200deg,#ff5a8a,#8d8bff,#2ef2c3,#ffd23d,#ff5a8a);display:inline-block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--tx);font:500 13px 'Space Grotesk',sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:.15s}
+.chip:hover{border-color:#3a3a45}
+.chip[aria-pressed=true]{background:var(--tx);color:#111;border-color:var(--tx)}
+.chip .sw{width:12px;height:12px;border-radius:50%}
+.lbl{font:600 11px 'JetBrains Mono',monospace;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+section{padding:56px 0 8px}
+h1{font-family:'Big Shoulders Display','Antonio',sans-serif;font-weight:900;font-size:clamp(44px,7vw,92px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;text-transform:none;color:var(--hi)}
+h2{font-family:'Big Shoulders Display','Antonio',sans-serif;font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.lead{color:var(--mut);max-width:680px;margin-top:14px;font-size:16px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head p{color:var(--mut);max-width:560px;margin-top:8px}
+.hero{padding-top:44px}
+.stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.stats div{font:600 12px 'JetBrains Mono',monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.stats b{display:block;font:900 30px 'Big Shoulders Display','Antonio',sans-serif;color:var(--tx);letter-spacing:0}
+
+/* ── Duo-Gerät ──────────────────────────────────────────── */
+.duo{position:relative;width:100%;aspect-ratio:16/10.2;border-radius:clamp(18px,3.6vw,46px);background:linear-gradient(150deg,#34343b,#121215 40%,#1d1d22);box-shadow:0 50px 90px -30px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.1)}
+.duo::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(255,255,255,.05) 20%,rgba(255,255,255,.05) 80%,transparent);pointer-events:none}
+.screen{position:absolute;overflow:hidden;background:#000 center/cover no-repeat;container-type:inline-size}
+.duo .screen{inset:clamp(7px,1.1vw,13px);border-radius:clamp(12px,2.7vw,34px)}
+.duo-ui{--p:calc(100cqw/1000);position:absolute;inset:0;padding:calc(34*var(--p)) calc(36*var(--p));display:grid;grid-template-columns:1fr calc(338*var(--p));column-gap:calc(30*var(--p))}
+.duo-right{display:flex;flex-direction:column;justify-content:center;gap:calc(20*var(--p))}
+.row{display:flex;gap:calc(22*var(--p))}
+.duo-left{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.dots{position:absolute;bottom:calc(14*var(--p));left:50%;transform:translateX(-50%);display:flex;gap:calc(7*var(--p))}
+.dots i{width:calc(7*var(--p));height:calc(7*var(--p));border-radius:50%;background:var(--status);opacity:.35}
+.dots i:first-child{opacity:.9}
+.dev-cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--mut);font-size:13px}
+.dev-cap .chips{margin-left:0}
+
+/* ── iPhone ─────────────────────────────────────────────── */
+.phones{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:48px;align-items:center}
+@media(max-width:860px){.phones{grid-template-columns:1fr;justify-items:center}}
+.phone{position:relative;width:min(100%,360px);aspect-ratio:393/852;border-radius:16%/7.4%;background:linear-gradient(150deg,#3a3a42,#141417 40%,#222228);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.12)}
+.phone .screen{inset:10px;border-radius:13.6%/6.3%}
+.ph-ui{--p:calc(100cqw/393);position:absolute;inset:0;padding:calc(64*var(--p)) calc(27.5*var(--p)) 0;display:flex;flex-direction:column;gap:calc(22*var(--p));align-items:center}
+.island{position:absolute;top:calc(11*var(--p));left:50%;transform:translateX(-50%);width:calc(122*var(--p));height:calc(35*var(--p));border-radius:99px;background:#000}
+.sbar{position:absolute;top:calc(17*var(--p));left:calc(44*var(--p));right:calc(34*var(--p));display:flex;justify-content:space-between;font:600 calc(16*var(--p))/1 -apple-system,'Space Grotesk',sans-serif;color:var(--status)}
+.sbar span:last-child{letter-spacing:.1em;font-size:calc(12*var(--p))}
+.dock{position:absolute;left:calc(14*var(--p));right:calc(14*var(--p));bottom:calc(14*var(--p));height:calc(88*var(--p));border-radius:calc(36*var(--p));background:rgba(255,255,255,.16);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;justify-content:space-around;align-items:center;padding:0 calc(10*var(--p))}
+.dock i{width:calc(60*var(--p));height:calc(60*var(--p));border-radius:calc(15*var(--p));background:rgba(255,255,255,.22)}
+.notes{display:grid;gap:14px}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 18px}
+.note h3{font-size:15px;margin-bottom:4px}
+.note p{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.ok{background:#173a26;color:#7dffa8}.warn{background:#3d2e10;color:#ffcf6b}.bad{background:#40161f;color:#ff8aa5}
+
+/* ── Katalog ────────────────────────────────────────────── */
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.stage{--p:min(1px,calc((100vw - 90px)/338));display:grid;place-items:center;padding:30px 18px;background:var(--wall-p,#222) center/cover;min-height:calc(158*var(--p) + 60px);flex:1}
+.card.tall .stage{min-height:calc(354*var(--p) + 60px)}
+.meta{padding:14px 18px 16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-top:1px solid var(--line)}
+.meta h3{font-size:16px;line-height:1.2}
+.meta p{color:var(--mut);font-size:13px;margin-top:3px}
+.size{font:600 11px 'JetBrains Mono',monospace;color:var(--mut);border:1px solid var(--line);padding:3px 7px;border-radius:6px;white-space:nowrap}
+
+/* ── Wallpapers ─────────────────────────────────────────── */
+.walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.walls.duo{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.wall canvas{width:100%;aspect-ratio:393/852;border-radius:18px;display:block;background:#1a1a1f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.wall .wn{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+.wall b{font-size:14px}
+.wall .acts{display:flex;gap:4px}
+.ib{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--tx);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:14px;display:grid;place-items:center}
+.ib:hover{border-color:#44444f}
+.walls.duo .wall canvas{aspect-ratio:1;border-radius:14px}
+.wall.on canvas{outline:2px solid var(--tx);outline-offset:3px}
+footer{padding:70px 0 60px;color:var(--mut);font-size:13px}
+
+/* ── Widget-Basis ───────────────────────────────────────── */
+.wd{position:relative;flex:none;border-radius:calc(23*var(--p));background:var(--w-bg);backdrop-filter:blur(var(--w-blur)) saturate(1.5);-webkit-backdrop-filter:blur(var(--w-blur)) saturate(1.5);box-shadow:inset 0 0 0 1px var(--w-border);color:var(--w-fg);overflow:hidden;font-family:var(--f-ui);line-height:1.15}
+.wd.S{width:calc(158*var(--p));height:calc(158*var(--p))}
+.wd.M{width:calc(338*var(--p));height:calc(158*var(--p))}
+.wd.L{width:calc(338*var(--p));height:calc(354*var(--p))}
+.wd.bare{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.pad{position:absolute;inset:calc(15*var(--p))}
+.mono{font-family:var(--f-mono)}
+.dim{color:var(--w-dim)}
+.acc{color:var(--w-acc)}
+.cap{font:700 calc(11*var(--p))/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* Tall Clock */
+.tall-n{font-family:var(--f-display);font-weight:200;color:var(--clock);line-height:.8;letter-spacing:-.01em}
+body[data-theme=phosphor] .tall-n{font-weight:900}
+.tS .pad{display:flex;justify-content:space-between}
+.tS .tall-n{font-size:calc(86*var(--p));display:flex;flex-direction:column;gap:calc(3*var(--p))}
+.tS .v{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between}
+.tM .pad{display:flex;align-items:center;justify-content:space-between}
+.tM .tall-n{font-size:calc(150*var(--p));display:flex;gap:calc(12*var(--p))}
+body[data-theme=phosphor] .tM .tall-n{font-size:calc(92*var(--p))}
+body[data-theme=phosphor] .tS .tall-n{font-size:calc(66*var(--p))}
+.tM .side{text-align:right;display:flex;flex-direction:column;gap:calc(6*var(--p));align-self:stretch;justify-content:space-between}
+.big-day{font:700 calc(24*var(--p))/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.tM .side .sep{height:1px;background:var(--w-dim);opacity:.4}
+
+/* Flip */
+.fM .pad{display:flex;flex-direction:column;gap:calc(8*var(--p))}
+.fM .cards{flex:1;display:flex;gap:calc(10*var(--p))}
+.fc{flex:1;position:relative;border-radius:calc(12*var(--p));background:var(--card-bg);color:var(--card-fg);display:grid;place-items:center;overflow:hidden;perspective:calc(400*var(--p));box-shadow:inset 0 calc(-2*var(--p)) 0 rgba(0,0,0,.25)}
+.fc::after{content:'';position:absolute;left:0;right:0;top:50%;height:calc(1.5*var(--p));background:rgba(0,0,0,.45)}
+.fc::before{content:'';position:absolute;inset:0 0 50%;background:rgba(255,255,255,.04)}
+.fc span{font:700 calc(88*var(--p))/1 var(--f-ui);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+body[data-theme=phosphor] .fc span{font:900 calc(72*var(--p))/1 var(--f-display)}
+.fc.go span{animation:flip .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flip{from{transform:rotateX(85deg);opacity:.2}to{transform:none;opacity:1}}
+.fM .top-l{display:flex;justify-content:space-between}
+
+/* Dot Matrix */
+.dm{font-family:'Doto',monospace;font-weight:900}
+.mS .pad{display:flex;flex-direction:column;justify-content:space-between}
+.mS .t{font-size:calc(46*var(--p));line-height:.9;color:var(--clock);letter-spacing:-.03em}
+.mgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:calc(4*var(--p))}
+.mgrid i{aspect-ratio:1;border-radius:50%;background:var(--w-fg);opacity:.14}
+.mgrid i.on{opacity:1;background:var(--w-acc)}
+.mgrid i.now{opacity:1;background:var(--w-fg);box-shadow:0 0 calc(6*var(--p)) var(--w-acc)}
+
+/* Wortuhr */
+.wL .pad{display:flex;flex-direction:column;justify-content:space-between}
+.wtxt{font:400 calc(54*var(--p))/.98 var(--f-serif);letter-spacing:-.01em}
+.wtxt em{font-style:italic;color:var(--w-acc)}
+body[data-theme=phosphor] .wtxt{font:800 calc(34*var(--p))/1.05 var(--f-display)}
+.wL .foot{display:flex;justify-content:space-between;align-items:flex-end}
+
+/* Analog */
+.aS svg{position:absolute;inset:calc(12*var(--p));width:calc(134*var(--p));height:calc(134*var(--p))}
+
+/* Kalender */
+.cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:calc(1*var(--p))}
+.cg i{font-style:normal;display:grid;place-items:center;aspect-ratio:1;font-variant-numeric:tabular-nums}
+.cg i.h{opacity:.5;font-weight:700}
+.cg i.p{opacity:.38}
+.cg i.we:not(.h):not(.t){color:var(--w-acc)}
+.cg i.t{background:var(--w-acc);color:var(--on-acc);border-radius:50%;font-weight:700;opacity:1}
+.cS .pad{display:flex;flex-direction:column;gap:calc(5*var(--p))}
+.cS .cg{font:600 calc(9.5*var(--p))/1 var(--f-ui)}
+.cM .pad{display:grid;grid-template-columns:calc(140*var(--p)) 1fr;gap:calc(16*var(--p))}
+.cM .cg{font:600 calc(9*var(--p))/1 var(--f-ui)}
+.ev{display:flex;flex-direction:column;gap:calc(7*var(--p))}
+.ev div{border-left:calc(3*var(--p)) solid var(--w-acc);padding-left:calc(8*var(--p));font-size:calc(12.5*var(--p));font-weight:600}
+.ev div:nth-child(3){border-color:var(--w-acc2)}
+.ev small{display:block;font:500 calc(10.5*var(--p)) var(--f-mono);color:var(--w-dim);margin-top:calc(2*var(--p))}
+
+/* Radio */
+.rM .pad{display:grid;grid-template-columns:1fr calc(92*var(--p));gap:calc(14*var(--p))}
+.rM .l{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.led{display:inline-block;width:calc(6*var(--p));height:calc(6*var(--p));border-radius:50%;background:var(--w-acc);box-shadow:0 0 calc(6*var(--p)) var(--w-acc);margin-right:calc(5*var(--p));vertical-align:middle}
+.trk{display:flex;gap:calc(10*var(--p));align-items:center}
+.art{width:calc(46*var(--p));height:calc(46*var(--p));border-radius:calc(8*var(--p));flex:none;background:radial-gradient(circle at 30% 30%,#ffd23d 0 18%,transparent 19%),linear-gradient(135deg,#ff5a8a,#7c5cff 60%,#1b1340);box-shadow:0 calc(4*var(--p)) calc(10*var(--p)) rgba(0,0,0,.3)}
+.trk b{display:block;font-size:calc(14*var(--p));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk span{font-size:calc(12*var(--p));color:var(--w-dim);white-space:nowrap}
+.keys{display:flex;gap:calc(6*var(--p))}
+.key{flex:1;height:calc(30*var(--p));border-radius:calc(6*var(--p));background:var(--key);box-shadow:0 calc(2*var(--p)) 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);display:grid;place-items:center;font-size:calc(10*var(--p));color:var(--w-fg);position:relative}
+body[data-theme=bauhaus] .key{color:#151515}
+.key.on::before{content:'';position:absolute;top:calc(-7*var(--p));width:calc(14*var(--p));height:calc(3*var(--p));border-radius:2px;background:var(--w-acc);box-shadow:0 0 calc(6*var(--p)) var(--w-acc)}
+.grille{border-radius:calc(12*var(--p));background:radial-gradient(circle,var(--grille) 0 calc(1.7*var(--p)),transparent calc(2.1*var(--p))) 0 0/calc(7*var(--p)) calc(7*var(--p)),var(--w-bg2);display:flex;flex-direction:column;justify-content:flex-end;padding:calc(7*var(--p));box-shadow:inset 0 0 0 1px var(--w-border)}
+.dial{height:calc(18*var(--p));border-radius:calc(4*var(--p));background:var(--card-bg);position:relative;overflow:hidden;background-image:repeating-linear-gradient(90deg,var(--card-fg) 0 1px,transparent 1px calc(6*var(--p)));background-size:100% 40%;background-repeat:no-repeat;background-position:0 100%}
+.dial i{position:absolute;top:0;bottom:0;width:calc(2*var(--p));background:var(--w-acc);box-shadow:0 0 calc(5*var(--p)) var(--w-acc)}
+
+/* Wetter */
+.weS .pad{display:flex;flex-direction:column;justify-content:space-between}
+.weS .tmp{font:300 calc(58*var(--p))/.85 var(--f-display);letter-spacing:-.02em}
+body[data-theme=phosphor] .weS .tmp{font-weight:900;font-size:calc(46*var(--p))}
+.weS svg{position:absolute;right:calc(10*var(--p));top:calc(10*var(--p));width:calc(62*var(--p))}
+.weS .lo{font-size:calc(11.5*var(--p));font-weight:600}
+
+/* Erinnerungen */
+.reS .pad{display:flex;flex-direction:column;gap:calc(7*var(--p))}
+.reS .hd{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:calc(14*var(--p))}
+.reS .hd b{font:700 calc(26*var(--p))/1 var(--f-display)}
+.todo{display:flex;align-items:center;gap:calc(8*var(--p));font-size:calc(12*var(--p));white-space:nowrap;overflow:hidden}
+.todo i{flex:none;width:calc(15*var(--p));height:calc(15*var(--p));border-radius:50%;box-shadow:inset 0 0 0 calc(1.6*var(--p)) var(--w-dim)}
+.todo span{overflow:hidden;text-overflow:ellipsis}
+.todo.done i{background:var(--w-acc);box-shadow:none}
+.todo.done span{text-decoration:line-through;color:var(--w-dim)}
+
+/* Fortschritt */
+.pS .pad{display:flex;flex-direction:column;justify-content:space-between}
+.pS .ring{display:flex;align-items:center;gap:calc(10*var(--p))}
+.pS svg{width:calc(58*var(--p));height:calc(58*var(--p));transform:rotate(-90deg)}
+.pS .pct{font:700 calc(26*var(--p))/1 var(--f-display)}
+.bars{display:flex;flex-direction:column;gap:calc(5*var(--p))}
+.bar{display:grid;grid-template-columns:calc(36*var(--p)) 1fr calc(28*var(--p));align-items:center;gap:calc(6*var(--p));font:600 calc(9*var(--p))/1 var(--f-mono);text-transform:uppercase;letter-spacing:.04em}
+.bar u{height:calc(5*var(--p));border-radius:9px;background:var(--w-bg2);overflow:hidden;display:block;text-decoration:none}
+.bar u i{display:block;height:100%;background:var(--w-fg);border-radius:9px}
+.bar span:last-child{text-align:right;color:var(--w-dim)}
+
+/* ── Duo-Hero-Layouts ───────────────────────────────────── */
+.hz{color:var(--clock)}
+.hz-tall .n{font-family:var(--f-display);font-weight:200;font-size:calc(330*var(--p));line-height:.78;letter-spacing:-.015em;display:flex;gap:calc(26*var(--p))}
+body[data-theme=phosphor] .hz-tall .n{font-weight:900;font-size:calc(180*var(--p))}
+.hz-tall .under{display:flex;gap:calc(30*var(--p));align-items:flex-end;margin-top:calc(26*var(--p))}
+.hz-tall .cg{width:calc(230*var(--p));font:700 calc(13*var(--p))/1 var(--f-display);color:var(--w-fg)}
+body[data-theme=phosphor] .hz-tall .cg{font-family:var(--f-mono);font-size:calc(10*var(--p))}
+.hz-tall .mn{font:800 calc(15*var(--p))/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:calc(8*var(--p));color:var(--w-fg)}
+.hz-tall .info{display:flex;flex-direction:column;gap:calc(10*var(--p));color:var(--w-fg);padding-bottom:calc(4*var(--p))}
+.hz-tall .info b{font:300 calc(44*var(--p))/.9 var(--f-display)}
+.hz-word .pre{font:800 calc(15*var(--p))/1 var(--f-mono);letter-spacing:.2em;opacity:.7;margin-bottom:calc(18*var(--p))}
+.hz-word .txt{font:400 calc(104*var(--p))/.93 var(--f-serif);letter-spacing:-.015em}
+.hz-word .txt em{color:var(--w-acc)}
+body[data-theme=phosphor] .hz-word .txt{font:900 calc(62*var(--p))/1.02 var(--f-display)}
+.hz-word .dt{margin-top:calc(30*var(--p));font:600 calc(15*var(--p))/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75;display:flex;gap:calc(18*var(--p))}
+.hz-flip .cards{display:flex;gap:calc(18*var(--p));height:calc(330*var(--p))}
+.hz-flip .fc{border-radius:calc(26*var(--p));min-width:0}
+.fc{min-width:0}
+body[data-theme=bauhaus] .hz{background:var(--w-bg);padding:calc(30*var(--p));border-radius:calc(28*var(--p));box-shadow:0 calc(10*var(--p)) calc(30*var(--p)) rgba(0,0,0,.18)}
+body[data-theme=bauhaus] .hz-tall .n{font-size:calc(270*var(--p))}
+body[data-theme=bauhaus] .hz-word .txt{font-size:calc(88*var(--p))}
+body[data-theme=bauhaus] .hz-flip .cards{height:calc(270*var(--p))}
+.hz-flip .fc span{font-size:calc(200*var(--p))}
+body[data-theme=phosphor] .hz-flip .fc span{font-size:calc(170*var(--p))}
+.hz-flip .fc::after{height:calc(3*var(--p))}
+.hz-flip .lbl2{display:flex;justify-content:space-between;margin-top:calc(16*var(--p));font:700 calc(14*var(--p))/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--w-fg);opacity:.8}
+.hz-flip .sec{height:calc(4*var(--p));border-radius:9px;background:var(--w-bg2);margin-top:calc(14*var(--p));overflow:hidden}
+.hz-flip .sec i{display:block;height:100%;background:var(--w-acc);transition:width .9s linear}
+.hz-matrix .t{font:900 calc(196*var(--p))/.9 'Doto',monospace;letter-spacing:-.04em}
+.hz-matrix .d{font:900 calc(34*var(--p))/1 'Doto',monospace;margin:calc(14*var(--p)) 0 calc(26*var(--p));color:var(--w-fg);opacity:.85;letter-spacing:.02em}
+.hz-matrix .mgrid{grid-template-columns:repeat(30,1fr);gap:calc(6*var(--p));width:calc(540*var(--p))}
+</style>
+</head>
+<body data-theme="dusk">
+
+<div class="top"><div class="wrap">
+  <div class="logo"><i></i>KACHEL</div>
+  <span class="lbl" style="margin-left:8px">Designkonzept v1</span>
+  <div class="chips" id="themes"></div>
+</div></div>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Widgets, die man<br><em>nicht</em> bezahlen muss.</h1>
+    <p class="lead">Arbeitstitel „Kachel“: Uhr-, Kalender-, Wetter- und Medien-Widgets für iPhone, mit einem eigenen Layout für den Widget-Screen des iPhone Duo. Fünf Stile, jeder mit passendem, per Code generiertem Wallpaper. Oben rechts lässt sich der Stil umschalten, alle Ansichten laufen live mit.</p>
+    <div class="stats">
+      <div><b>13</b>Widget-Varianten</div>
+      <div><b>5</b>Stile</div>
+      <div><b>7</b>Wallpaper-Generatoren</div>
+      <div><b>0 €</b>für immer</div>
+    </div>
+  </section>
+
+  <section id="duo">
+    <div class="sec-head"><div><span class="lbl">01 · iPhone Duo</span><h2>Widget-Screen</h2><p>Der zweite Screen als reines Widget-Board: links ein großes Hero-Element, rechts ein Raster aus Widgets in Standard-Größen.</p></div></div>
+    <div class="duo"><div class="screen" id="duoScreen"><div class="duo-ui">
+      <div class="duo-left" id="hero"></div>
+      <div class="duo-right">
+        <div data-w="radioM"></div>
+        <div class="row"><div data-w="weatherS"></div><div data-w="remindS"></div></div>
+        <div class="row"><div data-w="progressS"></div><div data-w="analogS"></div></div>
+      </div>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div></div></div>
+    <div class="dev-cap">
+      <div class="chips" id="layouts"></div>
+      <span>Format angenommen: Querformat ≈ 16:10. Wird angepasst, sobald die echten Widget-Größen feststehen.</span>
+    </div>
+  </section>
+
+  <section id="iphone">
+    <div class="sec-head"><div><span class="lbl">02 · iPhone</span><h2>Homescreen</h2></div></div>
+    <div class="phones">
+      <div class="phone"><div class="screen" id="phoneScreen"><div class="ph-ui">
+        <div class="island"></div>
+        <div class="sbar"><span class="js-hm"></span><span>●●● ▮</span></div>
+        <div data-w="tallM"></div>
+        <div class="row"><div data-w="calS"></div><div data-w="weatherS"></div></div>
+        <div data-w="radioM"></div>
+        <div class="dock"><i></i><i></i><i></i><i></i></div>
+      </div></div></div>
+      <div class="notes">
+        <div class="note"><h3><span class="tag ok">machbar</span>Uhrzeit mit eigener Schrift</h3><p>WidgetKit-Timeline mit einem Eintrag pro Minute, mehrere Stunden im Voraus berechnet. Mit <code>contentTransition(.numericText())</code> animiert der Ziffernwechsel ab iOS 17. Sekunden laufen nur über <code>Text(date, style: .timer)</code>, deshalb zeigt die Dot-Matrix die Minuten der Stunde.</p></div>
+        <div class="note"><h3><span class="tag ok">machbar</span>Kalender &amp; Erinnerungen</h3><p>EventKit. Die Berechtigung wird einmal in der App erteilt, danach liest das Widget-Extension die Daten. Abhaken direkt im Widget per App Intent (iOS 17+).</p></div>
+        <div class="note"><h3><span class="tag warn">Kosten prüfen</span>Wetter</h3><p>WeatherKit ist im Apple-Developer-Programm enthalten, mit monatlichem Gratis-Kontingent. Bei vielen Nutzern Abrufe cachen, Apple-Weather-Attribution ist Pflicht.</p></div>
+        <div class="note"><h3><span class="tag bad">Einschränkung</span>„Radio“ / Now Playing</h3><p>Fremde Apps können nicht systemweit auslesen, was gerade läuft (z. B. Spotify). Realistisch: Apple Music über MusicKit, oder das Widget als Mediensteuerung bzw. Shortcut-Launcher umdeuten. Vor der Umsetzung klären.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog">
+    <div class="sec-head"><div><span class="lbl">03 · Katalog</span><h2>Alle Widgets</h2><p>Größen in iOS-Punkten (S 158 · M 338×158 · L 338×354, iPhone 6.1″). Jedes Widget gibt es in allen fünf Stilen.</p></div></div>
+    <div class="cat" id="catalog"></div>
+  </section>
+
+  <section id="wallpapers">
+    <div class="sec-head"><div><span class="lbl">04 · Wallpapers</span><h2>Generative Hintergründe</h2><p>Per Code gezeichnet, ohne Fremdlizenzen und in jeder Auflösung reproduzierbar. ↻ würfelt eine neue Variante, ◐ setzt das Wallpaper in die Mockups oben, ↓ lädt es in voller Auflösung herunter. Format: iPhone 1320×2868 oder Duo 2853×2853 (quadratisch, deckt beide Duo-Displays in Hoch- und Querformat ab).</p></div><div class="chips" id="wallFmt" style="margin-left:0"></div></div>
+    <div class="walls" id="walls"></div>
+  </section>
+
+  <footer>Kachel · Designkonzept · Schriften: Big Shoulders, Doto, Instrument Serif, JetBrains Mono, Space Grotesk (alle SIL Open Font License, in der App einbettbar).</footer>
+</div>
+
+<script>/*WALLPAPERS_JS*/</script>
+<script>
+const THEMES=[
+  {id:'dusk',name:'Dusk',wall:'dusk',sw:'linear-gradient(135deg,#4b2a9a,#e2445f)'},
+  {id:'aurora',name:'Aurora',wall:'aurora',sw:'linear-gradient(135deg,#061328,#2ef2c3)'},
+  {id:'paper',name:'Paper',wall:'paper',sw:'linear-gradient(135deg,#ffc19a,#c7b8f0)'},
+  {id:'bauhaus',name:'Bauhaus',wall:'bauhaus',sw:'conic-gradient(#e4572e 0 25%,#f3a712 0 50%,#1f3a5f 0 75%,#efe7d8 0)'},
+  {id:'phosphor',name:'Phosphor',wall:'phosphor',sw:'radial-gradient(#3dff7a,#021a08)'},
+];
+const LAYOUTS=[{id:'tall',name:'Tall Clock'},{id:'word',name:'Wortuhr'},{id:'flip',name:'Flip'},{id:'matrix',name:'Dot Matrix'}];
+const CATALOG=[
+  ['tallM','Tall Clock','Schmale XXL-Ziffern, Datum, Kalenderwoche','M'],
+  ['tallS','Tall Clock Stack','Stunden über Minuten, Datum hochkant','S'],
+  ['flipM','Flip','Klappzahlen mit Ziffern-Animation','M'],
+  ['matrixS','Dot Matrix','LED-Ziffern, Punkte = Minuten der Stunde','S'],
+  ['wordL','Wortuhr','„Es ist kurz nach halb drei.“ (DE/EN)','L'],
+  ['analogS','Bauhaus Analog','Geometrische Zeiger, keine Ziffern','S'],
+  ['calM','Monat + Termine','Monatsraster und die nächsten Termine (EventKit)','M'],
+  ['calS','Monat','Kompaktes Monatsraster, Wochenstart Montag','S'],
+  ['radioM','Radio','Now Playing im Retro-Radio-Look','M'],
+  ['weatherS','Wetter','Temperatur, Zustand, Hoch/Tief (WeatherKit)','S'],
+  ['remindS','Erinnerungen','Abhaken direkt im Widget','S'],
+  ['progressS','Fortschritt','Tag, Woche, Monat, Jahr in Prozent','S'],
+];
+
+const pad=n=>String(n).padStart(2,'0');
+const DAY=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const DS=['SO','MO','DI','MI','DO','FR','SA'];
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const MS=['JAN','FEB','MÄR','APR','MAI','JUN','JUL','AUG','SEP','OKT','NOV','DEZ'];
+const HW=['zwölf','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf'];
+
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const k=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-k);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7)}
+function calGrid(d){
+  const y=d.getFullYear(),m=d.getMonth(),td=d.getDate(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+  let h='<div class="cg">'+['M','D','M','D','F','S','S'].map(x=>`<i class="h">${x}</i>`).join('')+'<i></i>'.repeat(off);
+  for(let k=1;k<=n;k++){const wd=(off+k-1)%7;h+=`<i class="${k===td?'t':''}${k<td?' p':''}${wd>4?' we':''}">${k}</i>`}
+  return h+'</div>';
+}
+function wordTime(d){
+  const m=d.getMinutes(),r=Math.round(m/5)*5,diff=m-r;let h=d.getHours()%12;
+  const nxt=(h+1)%12,hw=x=>`<em>${x}</em>`;
+  const P={0:()=>`${hw(h===1?'ein':HW[h])} Uhr`,5:()=>`fünf nach ${hw(HW[h])}`,10:()=>`zehn nach ${hw(HW[h])}`,15:()=>`Viertel nach ${hw(HW[h])}`,20:()=>`zwanzig nach ${hw(HW[h])}`,25:()=>`fünf vor halb ${hw(HW[nxt])}`,30:()=>`halb ${hw(HW[nxt])}`,35:()=>`fünf nach halb ${hw(HW[nxt])}`,40:()=>`zwanzig vor ${hw(HW[nxt])}`,45:()=>`Viertel vor ${hw(HW[nxt])}`,50:()=>`zehn vor ${hw(HW[nxt])}`,55:()=>`fünf vor ${hw(HW[nxt])}`,60:()=>`${hw(nxt===1?'ein':HW[nxt])} Uhr`};
+  const pre=diff<0?'gleich ':diff>0?((r%30===0)?'kurz nach ':'etwa '):'';
+  return (pre+P[r]()).replace(/^(\S+)/,s=>s[0].toUpperCase()+s.slice(1));
+}
+function progress(d){
+  const day=(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())/86400,dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  const y0=new Date(d.getFullYear(),0,1),doy=Math.floor((d-y0)/864e5),yl=new Date(d.getFullYear(),1,29).getMonth()===1?366:365;
+  return {day,week:(((d.getDay()+6)%7)+day)/7,month:(d.getDate()-1+day)/dim,year:(doy+day)/yl};
+}
+const flipState={};
+function flipCards(key,d){
+  const H=pad(d.getHours()),Mi=pad(d.getMinutes()),prev=flipState[key]||[];flipState[key]=[H,Mi];
+  return [H,Mi].map((v,i)=>`<div class="fc${prev.length&&prev[i]!==v?' go':''}"><span>${v}</span></div>`).join('');
+}
+const cloud=`<svg viewBox="0 0 64 48"><circle cx="40" cy="16" r="10" fill="#ffc94a"/><g stroke="#ffc94a" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M40 1v3M53 6l-2 2M57 17h-3M27 6l2 2"/></g><path d="M16 42h30a10 10 0 0 0 1-20 14 14 0 0 0-27-2 11 11 0 0 0-4 22z" fill="currentColor"/></svg>`;
+
+const W={
+  tallS:d=>`<div class="wd S tS"><div class="pad"><div class="tall-n tnum"><span>${pad(d.getHours())}</span><span>${pad(d.getMinutes())}</span></div><div class="v cap"><span class="acc">${DS[d.getDay()]}</span><span class="dim">${pad(d.getDate())}.${pad(d.getMonth()+1)}.</span></div></div></div>`,
+  tallM:d=>`<div class="wd M tM"><div class="pad"><div class="tall-n tnum"><span>${pad(d.getHours())}</span><span>${pad(d.getMinutes())}</span></div><div class="side"><div><div class="big-day">${DAY[d.getDay()]}</div><div class="dim" style="font-size:calc(14*var(--p));margin-top:calc(4*var(--p))">${d.getDate()}. ${MON[d.getMonth()]}</div></div><div class="sep"></div><div class="cap"><span class="acc">KW ${isoWeek(d)}</span></div></div></div></div>`,
+  flipM:(d,k)=>`<div class="wd M fM"><div class="pad"><div class="top-l cap"><span>${DS[d.getDay()]} ${pad(d.getDate())} ${MS[d.getMonth()]}</span><span class="acc">● LIVE</span></div><div class="cards">${flipCards(k,d)}</div></div></div>`,
+  matrixS:d=>{const m=d.getMinutes();let g='';for(let i=0;i<60;i++)g+=`<i class="${i<m?'on':i===m?'now':''}"></i>`;return `<div class="wd S mS"><div class="pad"><div class="dm t">${pad(d.getHours())}:${pad(m)}</div><div class="cap dim dm" style="font-size:calc(12*var(--p))">${DS[d.getDay()]} ${pad(d.getDate())} ${MS[d.getMonth()]}</div><div class="mgrid">${g}</div></div></div>`},
+  wordL:d=>`<div class="wd L wL"><div class="pad"><div class="cap dim">Es ist</div><div class="wtxt">${wordTime(d)}.</div><div class="foot"><div><div class="big-day">${DAY[d.getDay()]}</div><div class="dim" style="font-size:calc(13*var(--p));margin-top:calc(3*var(--p))">${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}</div></div><div class="cap acc">${pad(d.getHours())}:${pad(d.getMinutes())}</div></div></div></div>`,
+  analogS:d=>{const h=(d.getHours()%12+d.getMinutes()/60)*30,m=(d.getMinutes()+d.getSeconds()/60)*6,s=d.getSeconds()*6;let t='';for(let i=0;i<12;i++)t+=`<rect x="48.5" y="5" width="3" height="${i%3?4:8}" rx="1.5" fill="var(--w-fg)" opacity="${i%3?.35:.9}" transform="rotate(${i*30} 50 50)"/>`;
+    return `<div class="wd S aS"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="var(--w-bg2)"/>${t}<rect x="45" y="22" width="10" height="34" rx="5" fill="var(--w-acc)" transform="rotate(${h} 50 50)"/><rect x="48.5" y="10" width="3" height="46" rx="1.5" fill="var(--w-fg)" transform="rotate(${m} 50 50)"/><circle cx="50" cy="50" r="6" fill="var(--w-acc2)"/><circle cx="50" cy="16" r="3" fill="var(--w-acc)" transform="rotate(${s} 50 50)"/></svg></div>`},
+  calS:d=>`<div class="wd S cS"><div class="pad"><div class="cap"><span class="acc">${MON[d.getMonth()]}</span></div>${calGrid(d)}</div></div>`,
+  calM:d=>`<div class="wd M cM"><div class="pad"><div style="display:flex;flex-direction:column;gap:calc(4*var(--p))"><div class="cap acc">${MON[d.getMonth()]}</div>${calGrid(d)}</div><div class="ev"><div class="cap dim" style="border:0;padding:0">Heute</div><div>Design-Review<small>14:00 – 15:00</small></div><div>Laufen gehen<small>18:30</small></div><div>Abendessen<small>20:00 · Küche</small></div></div></div></div>`,
+  radioM:d=>{const p=(d.getSeconds()+d.getMinutes()*60)%214/214;return `<div class="wd M rM"><div class="pad"><div class="l"><div class="cap"><span class="led"></span>Läuft · ${Math.floor(p*214/60)}:${pad(Math.floor(p*214%60))}</div><div class="trk"><div class="art"></div><div style="min-width:0"><b>Midnight Static</b><span>Nova Arcade</span></div></div><div class="keys"><div class="key">◀◀</div><div class="key on">▶❚❚</div><div class="key">▶▶</div><div class="key">♡</div></div></div><div class="grille"><div class="dial"><i style="left:${8+p*82}%"></i></div></div></div></div>`},
+  weatherS:d=>`<div class="wd S weS"><div class="pad"><div class="cap">Berlin</div>${cloud}<div><div class="tmp">4°</div><div class="lo" style="margin-top:calc(6*var(--p))">Wolkig</div><div class="lo dim">H 6° · T 1°</div></div></div></div>`,
+  remindS:d=>`<div class="wd S reS"><div class="pad"><div class="hd"><span class="acc">Erinnerungen</span><b>3</b></div><div class="todo"><i></i><span>Pakete zur Post</span></div><div class="todo"><i></i><span>Zahnarzt anrufen</span></div><div class="todo done"><i></i><span>Winterreifen</span></div><div class="todo"><i></i><span>Geschenk besorgen</span></div></div></div>`,
+  progressS:d=>{const P=progress(d),c=2*Math.PI*42,bar=(l,v)=>`<div class="bar"><span>${l}</span><u><i style="width:${v*100}%"></i></u><span>${Math.floor(v*100)}%</span></div>`;
+    return `<div class="wd S pS"><div class="pad"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--w-bg2)" stroke-width="13"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--w-acc)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c*P.day} ${c}"/></svg><div><div class="pct">${Math.floor(P.day*100)}%</div><div class="cap dim" style="font-size:calc(9*var(--p));margin-top:calc(3*var(--p))">vom Tag</div></div></div><div class="bars">${bar('Woche',P.week)}${bar('Monat',P.month)}${bar('Jahr',P.year)}</div></div></div>`},
+};
+const HERO={
+  tall:d=>`<div class="hz hz-tall"><div class="n tnum"><span>${pad(d.getHours())}</span><span>${pad(d.getMinutes())}</span></div><div class="under"><div><div class="mn">${MON[d.getMonth()]}</div>${calGrid(d)}</div><div class="info"><span class="cap" style="font-size:calc(13*var(--p))">${DAY[d.getDay()]}</span><b>KW ${isoWeek(d)}</b></div></div></div>`,
+  word:d=>`<div class="hz hz-word"><div class="pre">ES IST</div><div class="txt">${wordTime(d)}.</div><div class="dt"><span>${DAY[d.getDay()]}</span><span>${d.getDate()}. ${MON[d.getMonth()]}</span><span class="acc">${pad(d.getHours())}:${pad(d.getMinutes())}</span></div></div>`,
+  flip:d=>`<div class="hz hz-flip"><div class="cards">${flipCards('hero',d)}</div><div class="lbl2"><span>${DAY[d.getDay()]}</span><span>${pad(d.getDate())} · ${MS[d.getMonth()]} · KW ${isoWeek(d)}</span></div><div class="sec"><i style="width:${d.getSeconds()/59*100}%"></i></div></div>`,
+  matrix:d=>{const m=d.getMinutes();let g='';for(let i=0;i<60;i++)g+=`<i class="${i<m?'on':i===m?'now':''}"></i>`;return `<div class="hz hz-matrix"><div class="t">${pad(d.getHours())}:${pad(m)}</div><div class="d">${DS[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}</div><div class="mgrid">${g}</div></div>`},
+};
+
+let theme='dusk',layout='tall',wallOverride=null;
+function tick(){
+  const d=new Date();
+  document.querySelectorAll('[data-w]').forEach((el,i)=>{el.innerHTML=W[el.dataset.w](d,'k'+i)});
+  document.getElementById('hero').innerHTML=HERO[layout](d);
+  document.querySelectorAll('.js-hm').forEach(e=>e.textContent=`${d.getHours()}:${pad(d.getMinutes())}`);
+}
+function chips(el,items,cur,on){
+  el.innerHTML=items.map(t=>`<button class="chip" data-id="${t.id}" aria-pressed="${t.id===cur}">${t.sw?`<span class="sw" style="background:${t.sw}"></span>`:''}${t.name}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));on(b.dataset.id)};
+}
+const wallSeeds={};let wallFmt='iphone';const FMT={iphone:{w:1320,h:2868,n:'iPhone'},duo:{w:2853,h:2853,n:'iPhone Duo'}};
+function paintWalls(){
+  const wid=wallOverride||THEMES.find(t=>t.id===theme).wall,seed=wallSeeds[wid],dpr=Math.min(2,devicePixelRatio||1);
+  const duo=document.getElementById('duoScreen'),ph=document.getElementById('phoneScreen');
+  const dw=Math.min(2200,Math.round(duo.clientWidth*dpr)),dh=Math.round(dw*duo.clientHeight/duo.clientWidth);
+  duo.style.backgroundImage=`url(${WP.dataURL(wid,dw,dh,seed,.88)})`;
+  const pw=Math.round(Math.max(ph.clientWidth,340)*dpr),phh=Math.round(pw*852/393),pu=WP.dataURL(wid,pw,phh,seed,.88);
+  ph.style.backgroundImage=`url(${pu})`;document.body.style.setProperty('--wall-p',`url(${pu})`);
+  document.querySelectorAll('.wall').forEach(w=>w.classList.toggle('on',w.dataset.id===wid));
+}
+function buildWalls(){
+  const box=document.getElementById('walls');
+  box.innerHTML=WP.list.map(w=>`<div class="wall" data-id="${w.id}"><canvas width="300" height="650"></canvas><div class="wn"><b>${w.name}</b><div class="acts"><button class="ib" data-a="seed" title="Neue Variante">↻</button><button class="ib" data-a="use" title="In Mockups verwenden">◐</button><button class="ib" data-a="dl" title="Herunterladen">↓</button></div></div></div>`).join('');
+  const draw=el=>{const c=el.querySelector('canvas'),dpr=Math.min(2,devicePixelRatio||1);c.width=Math.round(c.clientWidth*dpr)||300;c.height=Math.round(wallFmt==='duo'?c.width:c.width*852/393);WP.render(el.dataset.id,c,wallSeeds[el.dataset.id])};
+  box.querySelectorAll('.wall').forEach(draw);
+  chips(document.getElementById('wallFmt'),[{id:'iphone',name:'iPhone'},{id:'duo',name:'Duo'}],wallFmt,id=>{wallFmt=id;box.classList.toggle('duo',id==='duo');box.querySelectorAll('.wall').forEach(draw)});
+  box.onclick=e=>{const b=e.target.closest('.ib');if(!b)return;const el=b.closest('.wall'),id=el.dataset.id;
+    if(b.dataset.a==='seed'){wallSeeds[id]=Math.floor(Math.random()*1e6);draw(el);if((wallOverride||THEMES.find(t=>t.id===theme).wall)===id)paintWalls()}
+    if(b.dataset.a==='use'){wallOverride=id;paintWalls()}
+    if(b.dataset.a==='dl'){const a=document.createElement('a');const f=FMT[wallFmt];a.href=WP.dataURL(id,f.w,f.h,wallSeeds[id],.93);a.download=`kachel-${id}-${wallFmt}.jpg`;document.body.appendChild(a);a.click();a.remove()}
+  };
+}
+function buildCatalog(){
+  document.getElementById('catalog').innerHTML=CATALOG.map(([w,n,desc,s])=>`<div class="card${s==='L'?' tall':''}"><div class="stage"><div data-w="${w}"></div></div><div class="meta"><div><h3>${n}</h3><p>${desc}</p></div><span class="size">${s==='S'?'Klein':s==='M'?'Mittel':'Groß'}</span></div></div>`).join('');
+}
+const qs=new URLSearchParams(location.search);
+if(qs.get('theme'))theme=qs.get('theme');if(qs.get('layout'))layout=qs.get('layout');
+document.body.dataset.theme=theme;
+buildCatalog();
+chips(document.getElementById('themes'),THEMES,theme,id=>{theme=id;wallOverride=null;document.body.dataset.theme=id;paintWalls();tick()});
+chips(document.getElementById('layouts'),LAYOUTS,layout,id=>{layout=id;tick()});
+tick();setInterval(tick,1000);
+const start=()=>{paintWalls();buildWalls()};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(start));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(paintWalls,300)});
+</script>
+</body>
+</html>

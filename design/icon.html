@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@200;800&display=swap">
+<script src="wallpapers.js"></script>
+<style>
+html,body{margin:0;width:1024px;height:1024px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:1024px;height:1024px}
+.g{position:absolute;left:162px;top:162px;width:700px;height:700px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:330px 330px;gap:40px}
+.t{border-radius:96px;position:relative;overflow:hidden}
+.a{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 3px rgba(255,255,255,.22);display:grid;place-items:center;font:200 250px/.8 'Big Shoulders Display';color:#f3efe6;letter-spacing:-6px}
+.b{background:#ff5a8a;box-shadow:0 20px 50px rgba(255,40,100,.45)}
+.b::after{content:'';position:absolute;inset:70px;border-radius:50%;border:34px solid rgba(255,255,255,.95);border-right-color:rgba(255,255,255,.3);border-bottom-color:rgba(255,255,255,.3);transform:rotate(-20deg)}
+.c{background:#f3efe6}
+.c i{position:absolute;width:30px;height:30px;border-radius:50%;background:#1a1530}
+.d{background:#8d8bff;box-shadow:0 20px 50px rgba(110,100,255,.45)}
+.d::before{content:'';position:absolute;left:62px;right:62px;top:70px;height:42px;border-radius:21px;background:rgba(255,255,255,.95)}
+.d::after{content:'';position:absolute;left:62px;width:120px;bottom:70px;height:42px;border-radius:21px;background:rgba(255,255,255,.5);box-shadow:0 -72px 0 rgba(255,255,255,.7)}
+</style></head><body>
+<canvas id="bg" width="1024" height="1024"></canvas>
+<div class="g"><div class="t a">12</div><div class="t b"></div><div class="t d"></div><div class="t c" id="c"></div></div>
+<script>
+WP.render('dusk',document.getElementById('bg'),7);
+const c=document.getElementById('c');for(let y=0;y<4;y++)for(let x=0;x<4;x++){const i=document.createElement('i');i.style.left=(58+x*62)+'px';i.style.top=(58+y*62)+'px';if(x==1&&y==1){i.style.background='#ff5a8a';i.style.transform='scale(1.5)'}c.appendChild(i)}
+</script></body></html>
