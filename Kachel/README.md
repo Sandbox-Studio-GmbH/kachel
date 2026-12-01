@@ -77,13 +77,20 @@ XL und XL hoch (`systemExtraLargePortrait`, ab iOS 27) sind für den Widget-Scre
 ## Vor dem App-Store-Upload
 
 - [x] Bundle-ID: `dev.sandbox-studios.kachel` (Widgets: `dev.sandbox-studios.kachel.widgets`)
-- [ ] `DEVELOPMENT_TEAM` eintragen
+- [x] `DEVELOPMENT_TEAM` eingetragen (5QAM4Z73EV)
 - [ ] Open-Meteo: kostenlos für nicht-kommerzielle Nutzung. Eine Gratis-App ohne Werbung/Käufe sollte passen, kurz mit deren Bedingungen abgleichen. Attribution (CC BY 4.0) steht in „Einrichten“. Alternative: WeatherKit.
-- [ ] App-Store-Datenschutzangaben: „Keine Daten erfasst“ (kein Server, kein Tracking)
-- [ ] Screenshots für iPhone und iPhone Duo
+- [x] App-Store-Datenschutzangaben: „Keine Daten erfasst“ (kein Server, kein Tracking)
+- [x] Screenshots für iPhone, iPad und iPhone Duo
 - [x] Englische Lokalisierung
 - [x] App Group `group.dev.sandbox-studios.kachel` (angelegt)
-- [ ] Entscheiden: System-Transparenz (private API) im ersten Upload aktiv oder aus
+- [x] System-Transparenz (private API) standardmäßig aus, in „Einrichten“ einschaltbar
+
+## TestFlight
+
+Jeder Push auf `main` baut die App per GitHub Actions (`.github/workflows/testflight.yml`, Runner `xcode-27`) und lädt sie zu
+TestFlight hoch. Signiert wird per Cloud Signing mit dem App Store Connect API-Schlüssel „Kachel GitHub Actions“
+(Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`). Die Build-Nummer ist die Laufnummer des Workflows.
+Zur Prüfung einreichen bleibt ein manueller Schritt in App Store Connect.
 
 ## Lizenzen
 
