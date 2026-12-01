@@ -10,7 +10,7 @@ Team: Dominik Pfaffenbauer (5QAM4Z73EV) · Bundle-ID: `dev.sandbox-studios.kache
 | Altersfreigabe | 4+ (alle Fragen „Nein“/„Keine“) |
 | App-Datenschutz | **Keine Daten erfasst** |
 | Support-URL | https://sandbox-studio.dev/kachel/ |
-| Datenschutz-URL | https://sandbox-studio.dev/kachel/privacy.html |
+| Datenschutz-URL | https://sandbox-studio.dev/privacy |
 | Marketing-URL | https://sandbox-studio.dev/kachel/ |
 | Copyright | 2026 Sandbox Studio GmbH |
 
