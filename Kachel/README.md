@@ -83,7 +83,7 @@ XL und XL hoch (`systemExtraLargePortrait`, ab iOS 27) sind für den Widget-Scre
 - [x] Screenshots für iPhone, iPad und iPhone Duo
 - [x] Englische Lokalisierung
 - [x] App Group `group.dev.sandbox-studios.kachel` (angelegt)
-- [x] System-Transparenz (private API) standardmäßig aus, in „Einrichten“ einschaltbar
+- [x] System-Transparenz (private API): in 1.0 standardmäßig aus, ab 1.1 standardmäßig an (in „Einrichten“ abschaltbar)
 
 ## TestFlight
 
