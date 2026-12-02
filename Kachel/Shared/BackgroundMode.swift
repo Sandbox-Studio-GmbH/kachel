@@ -17,7 +17,7 @@ enum BackgroundMode: String, CaseIterable, Identifiable {
 /// Schalter für die System-Transparenz (nicht öffentlicher Hintergrundstil, siehe DescriptorHook).
 enum SystemGlass {
     static var enabled: Bool {
-        get { SharedStore.defaults.object(forKey: "systemGlass") as? Bool ?? false }
+        get { SharedStore.defaults.object(forKey: "systemGlass") as? Bool ?? true }
         set { SharedStore.defaults.set(newValue, forKey: "systemGlass") }
     }
 }
